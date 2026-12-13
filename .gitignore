@@ -1,0 +1,10 @@
+out/
+cache/
+broadcast/
+.env
+.env.*
+!.env.example
+lcov.info
+coverage/
+node_modules/
+.DS_Store
