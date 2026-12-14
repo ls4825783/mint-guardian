@@ -1,0 +1,25 @@
+name: Feature request
+description: A change to the registry, the page, or the developer workflow
+title: "[feature] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is hard to do with Mint Guardian today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What should change? If this needs a new contract deployment, say so. The mainnet address is not upgradeable.
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety
+      options:
+        - label: This request does not contain a private key, seed phrase, or signature
+          required: true

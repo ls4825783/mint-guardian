@@ -1,0 +1,35 @@
+name: Bug report
+description: A defect in the contract, the page, the tests, or the docs
+title: "[bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting this. Do not paste a private key, seed phrase, or signed message.
+        If the bug is a vulnerability, use the contact in SECURITY.md instead of this form.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: Commit, browser, wallet, or contract address, if you have one.
+      placeholder: "Chrome 131, BSC, 0x…"
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety
+      options:
+        - label: This report does not contain a private key, seed phrase, or signature
+          required: true

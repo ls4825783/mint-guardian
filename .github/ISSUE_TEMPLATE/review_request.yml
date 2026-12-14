@@ -1,0 +1,42 @@
+name: Ask for a mint to be reviewed
+description: Evidence about a BSC mint you want a maintainer to look at
+title: "[review] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Opening this issue does not file an on-chain report. On-chain reports are transactions to MintGuardian from a wallet that holds an Agent ID.
+        A maintainer may or may not submit what you send here. Include links a stranger can open.
+  - type: input
+    id: contract
+    attributes:
+      label: Mint contract
+      description: BSC address. Use "none" if you believe there is no real contract.
+      placeholder: 0x…
+    validations:
+      required: true
+  - type: dropdown
+    id: verdict
+    attributes:
+      label: Verdict you would file
+      options:
+        - Safe
+        - Risky
+        - Scam
+        - Unsure
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: BscScan transactions, a Sourcify result, the on-chain price, or whatever you checked. Say what you did not check.
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety
+      options:
+        - label: This request does not contain a private key, seed phrase, or signature
+          required: true
