@@ -17,13 +17,13 @@ Free-mint advertisements on BSC often disagree with the contract: the mint is pa
 
 The registry is deployed and unpaused. It is not upgradeable: a change in this repository does not change the bytecode at the address above. CI checks that `contracts/MintGuardian.sol`, compiled with solc 0.8.19 and the optimizer at 200 runs, matches that runtime bytecode once the constructor-filled Agent ID address and the metadata hash are set aside. Both metadata trailers record solc 0.8.19. Source is also published on the [BscScan code tab](https://bscscan.com/address/0xEF4318fB3fDc9de236E8Fdc9C1Bdd2AA67e272F2#code).
 
-The page ships **40 curated reports** in [`frontend/src/seed-reports.js`](frontend/src/seed-reports.js): 30 safe verdicts that include a mint receipt, 9 risky, and 1 scam. One of the safe reports (THE WALL) is marked in its own text as a manual override of an unverified contract.
+The page ships **54 curated reports**: 42 safe verdicts that include a mint receipt, 11 risky, and 1 scam. The deployed page is a single file, `frontend/index.html`, with the list inline; the same list is kept in [`frontend/src/seed-reports.js`](frontend/src/seed-reports.js), and a test checks that the two match. One of the safe reports (THE WALL) is marked in its own text as a manual override of an unverified contract.
 
 On 13 December 2026 a read-only call to `reportsCount()` returned **12**. All 12 were filed by the owner address above, and none had an endorsement. Eleven use a contract that is also in the curated file. One, AgentGate Pass (`0x5b63bd45e61a2e6540548c3509b598b6384206c5`), is only on-chain. Re-read the contract before quoting these figures. The commands are in [Usage](#usage).
 
 The project was built for the Binance Wallet × BNB Chain Agent ID Hackathon (submission deadline 9 December 2026). That deadline has passed. The registry and the page are the part that remains.
 
-There is no tagged release yet. Suggested notes for a first `v0.1.0` tag are in [CHANGELOG.md](CHANGELOG.md).
+The latest release is [`v0.1.0`](https://github.com/ls4825783/mint-guardian/releases/tag/v0.1.0). Its notes are in [CHANGELOG.md](CHANGELOG.md).
 
 ## How it works
 
@@ -61,7 +61,7 @@ npm test
 python3 -m http.server 8080 -d frontend
 ```
 
-Open `http://127.0.0.1:8080`. Publish the whole `frontend` directory. `index.html` loads `frontend/src/`, so the HTML file on its own will not run.
+Open `http://127.0.0.1:8080`. Publish the `frontend` directory. The deployed `index.html` is self-contained and does not load `frontend/src/`.
 
 If `lib/forge-std` is missing after a download of the zip archive:
 
@@ -133,10 +133,11 @@ contracts/MintGuardian.sol     Registry. Source for the mainnet deployment.
 contracts/MockAgentId.sol      Test ERC-721. Not for mainnet.
 script/                        Deploy scripts and the mainnet/registry guards.
 test/                          Foundry tests, plus a snapshot of mainnet runtime code.
-frontend/index.html            The page.
-frontend/src/seed-reports.js   The 40 curated reports.
-frontend/src/registry.js       Merge, filter, write-gate, and evidence-link rules.
-frontend/src/app.js            DOM and wallet wiring.
+frontend/index.html            The page, as deployed: self-contained, with the curated list inline.
+frontend/favicon.ico           The site icon.
+frontend/src/seed-reports.js   The 54 curated reports, matching the inline list.
+frontend/src/registry.js       Merge, filter, write-gate, and evidence-link rules (tested, not loaded by the page).
+frontend/src/app.js            DOM and wallet wiring (not loaded by the page).
 frontend/test/                 Node tests for the rules and the curated list.
 ```
 

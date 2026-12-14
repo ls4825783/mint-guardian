@@ -6,6 +6,14 @@ The BSC mainnet registry is not upgradeable. A version tag in this repository do
 
 ## [Unreleased]
 
+### Changed
+
+- `frontend/index.html` is now the page served at https://mint-guardian.netlify.app: a single self-contained file with the stats dashboard, My Guardian, Verify any mint, the fake-free-mint guide, and Upcoming mints. `frontend/favicon.ico` is the icon that site serves.
+- The curated list has 54 reports (42 safe with a mint receipt, 11 risky, 1 scam), copied from the live page. Five existing reports (FIND, SNIP, REMNANT, SPEC, ContextGraph) carry the newer receipt and wording shown there.
+- The seed test checks that the inline list in `index.html` matches `frontend/src/seed-reports.js`.
+
+## [0.1.0] - 2026-12-14
+
 ### Added
 
 - Foundry tests for `MintGuardian`, `MockAgentId`, and the deployment guards.
@@ -27,10 +35,6 @@ The BSC mainnet registry is not upgradeable. A version tag in this repository do
 - A conflicting on-chain verdict no longer uses the curated seed text as its reason.
 - An `https` evidence URL outside BscScan is no longer captioned as a BscScan link.
 - Switching accounts left the page looking connected while submit and endorse had no signer.
-
-## Suggested notes for the first GitHub release
-
-Not published. When you tag, move this section under `## [0.1.0] - YYYY-MM-DD` and delete this heading. Do not describe the tag as a change to the bytecode already running on BSC.
 
 **Mint Guardian 0.1.0** is the first tagged snapshot of the Agent ID-gated registry for BSC free mints.
 

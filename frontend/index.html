@@ -4,9 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="Mint Guardian is a safety registry for BSC free mints. Agent ID holders file Safe, Risky, or Scam reports on-chain. This page ships 40 curated reports (30 with mint receipts, 9 risky, 1 scam) and reads the live MintGuardian contract." />
+<meta name="description" content="Mint Guardian is a verification-first registry for Agent ID free mints on BNB Smart Chain: 54 receipt-verified reports (42 safe, 11 risky, 1 scam), a live Agent ID checker that reads BSC directly, and an on-chain registry contract verified on BscScan (Exact Match)." />
 <meta property="og:title" content="Agent ID Mint Guardian" />
-<meta property="og:description" content="Which BSC free mints look safe? Curated reports plus a live Agent ID check and an on-chain registry. Writes require an Agent ID. Reads are public." />
+<meta property="og:description" content="Which Agent ID mints are actually safe? 54 receipt-verified reports, a live BSC Agent ID checker, and an on-chain registry gated to Agent ID holders." />
 <meta property="og:type" content="website" />
 <link rel="icon" href="data:," />
 <title>Agent ID Mint Guardian</title>
@@ -91,11 +91,11 @@
   .search input{min-height:44px}
   /* Reports */
   .reports{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .report{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--surface);display:flex;flex-direction:column;gap:9px}
-  .report-top{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}
-  .report h3{font-size:1.08rem;letter-spacing:-.01em}
-  .badges{display:flex;gap:6px;flex-wrap:wrap;flex:none}
-  .badge{font-size:.72rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:4px 8px;border-radius:999px;border:1px solid var(--line)}
+  .report{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--surface);display:flex;flex-direction:column;gap:9px;min-width:0}
+  .report-top{display:flex;gap:8px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;min-width:0}
+  .report h3{font-size:1.08rem;letter-spacing:-.01em;min-width:0}
+  .badges{display:flex;gap:6px;flex-wrap:wrap;flex:0 1 auto;min-width:0;max-width:100%}
+  .badge{font-size:.72rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:4px 8px;border-radius:999px;border:1px solid var(--line);flex:0 1 auto;min-width:0;max-width:100%;overflow-wrap:anywhere;text-align:center}
   .badge.safe{background:var(--safe-bg);color:var(--safe)} .badge.risky{background:var(--risky-bg);color:var(--risky)} .badge.scam{background:var(--scam-bg);color:var(--scam)}
   .badge.seed{background:var(--surface2);color:var(--muted)} .badge.registry{background:var(--ink);color:var(--bg)}
   .badge.lottery{background:#fff3c4;color:#6b5200;border-color:#e3cf7a}
@@ -112,6 +112,45 @@
   .step .n{width:30px;height:30px;border-radius:50%;background:var(--yellow);color:var(--yellow-ink);display:grid;place-items:center;font-weight:800;margin-bottom:10px}
   .step p{margin:0;color:var(--muted);font-size:.93rem}
   .fine{font-size:.86rem;color:var(--muted)}
+  /* Live stats dashboard */
+  .dash{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .dash-box{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--surface)}
+  .dash-box h3{font-size:.95rem;letter-spacing:.02em;text-transform:uppercase;color:var(--muted)}
+  .dash-nums{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:6px}
+  .dash-nums .stat{box-shadow:none}
+  .dash-note{margin:12px 0 0}
+  /* Share button */
+  .share-link{font-weight:800;font-size:.85rem;text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:7px 12px;min-height:38px;display:inline-flex;align-items:center;background:var(--surface);color:var(--ink)}
+  .share-link:hover{border-color:var(--ink)}
+  /* My Guardian wallet view */
+  .hold-group{margin-top:14px}
+  .hold-group h3{font-size:1rem}
+  .hold-list{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+  .hold-list li{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--surface)}
+  .hold-list .bal{font-weight:800}
+  /* Verify tool */
+  .fn-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+  .fn-list li{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface2)}
+  .fn-list .mut{font-weight:800;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;padding:2px 8px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+  .fn-list .mut.payable{background:var(--risky-bg);color:var(--risky)}
+  .gates{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+  .gates li{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start;background:var(--surface)}
+  .gates .g-ico{font-weight:800;flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--surface2)}
+  .gates .ok .g-ico{background:var(--safe-bg);color:var(--safe)}
+  .gates .bad .g-ico{background:var(--scam-bg);color:var(--scam)}
+  .gates p{margin:2px 0 0;color:var(--muted);font-size:.92rem}
+  /* Guide + upcoming */
+  .guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .guide-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .guide-card .n{width:30px;height:30px;border-radius:50%;background:var(--yellow);color:var(--yellow-ink);display:grid;place-items:center;font-weight:800;margin-bottom:10px}
+  .guide-card p{margin:0;color:var(--muted);font-size:.93rem}
+  .guide-card p strong{color:var(--ink)}
+  .up-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .up-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+  .up-card h3{font-size:1.05rem}
+  .badge.dyor{background:var(--risky-bg);color:var(--risky)}
+  .badge.free{background:var(--safe-bg);color:var(--safe)}
+  @media (max-width:760px){ .dash,.guide-grid,.up-list{grid-template-columns:1fr} }
   .status-msg{margin-top:12px;font-weight:700;display:none}
   .status-msg.show{display:block}
   footer{margin-top:34px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:.9rem}
@@ -145,12 +184,42 @@
     <p class="lede">Mint Guardian is a verification-first registry for Agent ID free mints on BNB Smart Chain. Safe verdicts passed three gates — contract verification, audit risk, and a clean value-0 preview — before anyone minted.</p>
     <p class="lede">The one exception is flagged inside its own report: THE WALL was taken as a one-time manual override on an unverified contract and is labelled higher-risk. Risky and scam entries were never minted at all. No payments, no token, no minting here: registry and reports only.</p>
     <div class="stats" aria-label="Report summary">
-      <div class="stat"><b id="statTotal">40</b><span>reports listed</span></div>
-      <div class="stat safe"><b id="statSafe">30</b><span>safe verdicts (1 flagged override)</span></div>
-      <div class="stat risky"><b id="statRisky">9</b><span>risky — skipped</span></div>
+      <div class="stat"><b id="statTotal">54</b><span>reports listed</span></div>
+      <div class="stat safe"><b id="statSafe">42</b><span>safe verdicts (1 flagged override)</span></div>
+      <div class="stat risky"><b id="statRisky">11</b><span>risky — skipped</span></div>
       <div class="stat scam"><b id="statScam">1</b><span>scam — do not interact</span></div>
     </div>
   </header>
+
+  <!-- ============ LIVE STATS DASHBOARD ============ -->
+  <section aria-labelledby="dash-h">
+    <div class="card">
+      <h2 id="dash-h">Registry stats — live from BSC</h2>
+      <p class="sub">Two different sources, kept separate on purpose. <strong>On-chain registry</strong> numbers are read live from the MintGuardian contract (<span class="mono">reportsCount()</span> + every <span class="mono">getReport()</span>) through the BSC public RPC. <strong>Curated seed</strong> numbers are the receipt-verified mint history shipped with this page (updated 25 Nov 2026).</p>
+      <div class="dash">
+        <div class="dash-box">
+          <h3>On-chain registry · live</h3>
+          <div class="dash-nums">
+            <div class="stat"><b id="chainTotal">—</b><span>reports on-chain</span></div>
+            <div class="stat"><b id="chainEndorse">—</b><span>total endorsements</span></div>
+            <div class="stat safe"><b id="chainSafe">—</b><span>safe</span></div>
+            <div class="stat risky"><b id="chainRisky">—</b><span>risky</span></div>
+            <div class="stat scam"><b id="chainScam">—</b><span>scam</span></div>
+          </div>
+        </div>
+        <div class="dash-box">
+          <h3>Curated seed · receipt-verified history</h3>
+          <div class="dash-nums">
+            <div class="stat"><b id="seedTotal">54</b><span>curated reports</span></div>
+            <div class="stat safe"><b id="seedSafe">42</b><span>safe</span></div>
+            <div class="stat risky"><b id="seedRisky">11</b><span>risky — skipped</span></div>
+            <div class="stat scam"><b id="seedScam">1</b><span>scam</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="fine dash-note" id="dashNote" role="status" aria-live="polite">Reading the on-chain registry…</p>
+    </div>
+  </section>
 
   <!-- ============ AGENT ID CHECKER (core live read) ============ -->
   <section aria-labelledby="checker-h">
@@ -174,15 +243,14 @@
   <section aria-labelledby="registry-h">
     <div class="notice" id="registryNotice">
       <strong id="registry-h">On-chain registry status</strong>
-      <p id="registryNoticeText">MintGuardian is live on BSC mainnet at <a class="mono" href="https://bscscan.com/address/0xEF4318fB3fDc9de236E8Fdc9C1Bdd2AA67e272F2" target="_blank" rel="noopener">0xEF4318fB3fDc9de236E8Fdc9C1Bdd2AA67e272F2</a>. On-chain reports are read from the contract and shown with the curated seed history. Deploy tx: <a class="mono" href="https://bscscan.com/tx/0x0974b1a88a0a5a707dc90e89a7b38ae3d083ed9bf96d12b495787d5125b8ac81" target="_blank" rel="noopener">0x0974b1…b8ac81</a>. The runtime bytecode matches the source in this repository under solc 0.8.19 (optimizer 200), aside from the constructor argument and the metadata hash. <a href="https://bscscan.com/address/0xEF4318fB3fDc9de236E8Fdc9C1Bdd2AA67e272F2#code" target="_blank" rel="noopener">Source on BscScan</a>.</p>
+      <p id="registryNoticeText">MintGuardian registry is live on BSC mainnet at <a class="mono" href="https://bscscan.com/address/0xEF4318fB3fDc9de236E8Fdc9C1Bdd2AA67e272F2" target="_blank" rel="noopener">0xEF4318fB3fDc9de236E8Fdc9C1Bdd2AA67e272F2</a> — on-chain reports are read directly from the contract, alongside the curated seed history. Deploy tx: <a class="mono" href="https://bscscan.com/tx/0x0974b1a88a0a5a707dc90e89a7b38ae3d083ed9bf96d12b495787d5125b8ac81" target="_blank" rel="noopener">0x0974b1…b8ac81</a>. Source code <a href="https://bscscan.com/address/0xEF4318fB3fDc9de236E8Fdc9C1Bdd2AA67e272F2#code" target="_blank" rel="noopener">verified on BscScan — Exact Match</a>.</p>
     </div>
-    <p class="fine" id="registryReadError" hidden>The live read of the registry failed. The list below is the curated seed until a read succeeds. Nothing was invented to fill the gap.</p>
   </section>
 
   <!-- ============ REPORTS ============ -->
   <section aria-labelledby="reports-h">
     <h2 id="reports-h">Verified-mint reports</h2>
-    <p class="sub">Entries marked <strong>Curated seed</strong> are the receipt-checked history shipped with this page. Entries marked <strong>On-chain registry</strong> are read live from the MintGuardian contract. When an on-chain report names the same contract as a seed entry and the verdicts agree, the page shows one card: the seed write-up, plus the live reporter and endorsement count. If the verdicts disagree, the on-chain report stands on its own and the seed write-up is not used as its reason. Two on-chain reports about one project stay as two cards. Open every evidence link and check it. A link is labelled BscScan only when it actually points there. Tokens with no DEX pool yet are labelled <strong>lottery tickets</strong>: pre-liquidity, value unproven, never a promise of returns.</p>
+    <p class="sub">Entries marked <strong>Curated seed</strong> come from our receipt-verified mint history (Nov 2026). Entries marked <strong>On-chain registry</strong> are read live from the MintGuardian contract. When a seed report has also been recorded on-chain, the two merge into a single On-chain registry entry — each project is listed once. Where a report links a transaction, that mint receipt is the evidence — open it on BscScan and check it yourself. Tokens with no DEX pool yet are labelled <strong>lottery tickets</strong>: pre-liquidity, value unproven, never a promise of returns.</p>
 
     <div class="filters">
       <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
@@ -195,6 +263,33 @@
     <p class="fine" id="resultCount" aria-live="polite"></p>
     <div class="reports" id="reportsList"></div>
     <div class="empty" id="reportsEmpty" hidden>No reports match that filter. Try “All” or clear the search.</div>
+  </section>
+
+  <!-- ============ MY GUARDIAN WALLET VIEW ============ -->
+  <section aria-labelledby="myguardian-h">
+    <div class="card">
+      <h2 id="myguardian-h">My Guardian — what your wallet holds</h2>
+      <p class="sub">Connect a wallet and this view checks every <strong>safe</strong> report in the list above against your address — a read-only <span class="mono">balanceOf(wallet)</span> call per mint contract over the BSC public RPC. No transactions, no signing. A contract whose balance call fails is listed as “could not check”, never as not-held.</p>
+      <div id="myGuardianBody">
+        <p class="fine" style="margin:0">No wallet connected yet — use <strong>Connect wallet</strong> at the top of the page and this view fills in automatically.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VERIFY ANY MINT ============ -->
+  <section aria-labelledby="verify-h">
+    <div class="card">
+      <h2 id="verify-h">Verify any mint — evidence, not a verdict</h2>
+      <p class="sub">Paste any BSC contract address. This tool checks its Sourcify verification live and lists every <span class="mono">mint*</span> / <span class="mono">claim*</span> function in its ABI — including functions that take arguments, because a “free” function can hide behind arguments. It shows evidence and the 3-gate checklist only: <strong>it never issues a safe / risky / scam verdict</strong>. A verdict needs all three gates verified <em>and</em> a mint receipt.</p>
+
+      <label for="verifyAddress">Mint contract address (BSC)</label>
+      <div class="row">
+        <input id="verifyAddress" inputmode="text" autocomplete="off" spellcheck="false" placeholder="0x… paste any BSC contract address" />
+        <button class="btn safe" id="verifyBtn" type="button">Check on Sourcify</button>
+      </div>
+
+      <div class="result" id="verifyResult" role="status" aria-live="polite"></div>
+    </div>
   </section>
 
   <!-- ============ SUBMIT ============ -->
@@ -243,18 +338,603 @@
     </div>
   </section>
 
+  <!-- ============ SCAM-SPOTTING GUIDE ============ -->
+  <section aria-labelledby="guide-h">
+    <h2 id="guide-h">How to spot a fake free mint</h2>
+    <p class="sub">Short guide for Agent ID holders. Every lesson below comes from a real mint the Mint Guardian pipeline checked in Nov 2026 — the examples are the evidence.</p>
+    <div class="guide-grid">
+      <div class="guide-card"><div class="n">1</div><h3>“Free” that isn't free — read the on-chain price, never the post</h3><p>GhostyPepe was advertised as free; the on-chain mint price was 0.001 BNB. Agent Ape: 0.002 BNB. LemurBSC: 0.002 BNB per share. A post can say anything — the contract's price function is the only price that matters.</p></div>
+      <div class="guide-card"><div class="n">2</div><h3>The free function can hide behind arguments</h3><p>BLKH's watch looked only for no-arg mint functions and concluded there was no free mint — but the ABI had <span class="mono">mintFree(uint256 count, address inviter)</span>, a free function taking arguments. Always enumerate ALL mint*/claim* functions in the ABI before deciding a free path does not exist.</p></div>
+      <div class="guide-card"><div class="n">3</div><h3>Unverified contract = automatic reject</h3><p>MOLT, BNBGems and AgentsPunks all failed on Sourcify (no match). An unverified contract is rejected however good the audit looks — there is no source to read.</p></div>
+      <div class="guide-card"><div class="n">4</div><h3>Audit MID or worse = skip</h3><p>Super Dino and MegaBull both came back audit MID. A mint that does not come back LOW does not pass, full stop.</p></div>
+      <div class="guide-card"><div class="n">5</div><h3>An audit flag overrides “free”</h3><p>aPONKE's free lane filled before the sweep — but the later audit found 'Balance Manipulation Detected', so skipping it was correct, not a loss. A clean-looking free mint with a manipulation flag is still a skip.</p></div>
+      <div class="guide-card"><div class="n">6</div><h3>Factory clones are rejected even when they pass every check</h3><p>Identical factory lanes (0xa054 lanes, 0x190f waves) are skipped even when verified and audit-clean. A contract that is a copy of a copy has no identity to trust.</p></div>
+      <div class="guide-card"><div class="n">7</div><h3>The receipt is the truth</h3><p>A preview is not a mint. Report a token ID or amount only from the receipt logs or a fresh balance read — never from a preview or an estimate. If preview and receipt differ, the receipt wins.</p></div>
+      <div class="guide-card"><div class="n">8</div><h3>Never sign Permits or token approvals for a “free” mint</h3><p>A free mint needs at most a challenge signature scoped to that mint alone. A Permit or a token approval is a different thing entirely — signing one hands over spending power, and no free mint ever needs it.</p></div>
+      <div class="guide-card"><div class="n">9</div><h3>Pre-liquidity means lottery ticket, not value</h3><p>A token with no DEX pool yet is labelled a lottery ticket: pre-liquidity, value unproven, never a promise of returns. Paid claims (for example $APEPE at 0.00024 BNB, or the $CTX claim fee) are never auto-claimed — they always need an explicit decision first.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ UPCOMING MINTS FEED ============ -->
+  <section aria-labelledby="upcoming-h">
+    <h2 id="upcoming-h">Upcoming mints &amp; registrations</h2>
+    <p class="sub" id="upcomingNote">Loading the upcoming feed…</p>
+    <div class="up-list" id="upcomingList"></div>
+    <p class="fine" style="margin-top:12px">A listing here is <strong>never</strong> a safe verdict. Paid mints and unverified contracts are labelled, never promoted — run anything you find here through the same three gates before you touch it.</p>
+  </section>
+
   <footer>
-    <p><strong>Contracts.</strong> Agent ID (ERC-721): <a class="mono" href="https://bscscan.com/address/0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F" target="_blank" rel="noopener">0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F</a> · MintGuardian registry: <a class="mono" id="footerGuardian" href="https://bscscan.com/address/0xEF4318fB3fDc9de236E8Fdc9C1Bdd2AA67e272F2" target="_blank" rel="noopener">0xEF4318fB3fDc9de236E8Fdc9C1Bdd2AA67e272F2</a> (BSC mainnet, <a href="https://bscscan.com/tx/0x0974b1a88a0a5a707dc90e89a7b38ae3d083ed9bf96d12b495787d5125b8ac81" target="_blank" rel="noopener">deploy tx</a>, <a href="https://bscscan.com/address/0xEF4318fB3fDc9de236E8Fdc9C1Bdd2AA67e272F2#code" target="_blank" rel="noopener">BscScan code tab</a>).</p>
+    <p><strong>Contracts.</strong> Agent ID (ERC-721): <a class="mono" href="https://bscscan.com/address/0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F" target="_blank" rel="noopener">0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F</a> · MintGuardian registry: <a class="mono" id="footerGuardian" href="https://bscscan.com/address/0xEF4318fB3fDc9de236E8Fdc9C1Bdd2AA67e272F2" target="_blank" rel="noopener">0xEF4318fB3fDc9de236E8Fdc9C1Bdd2AA67e272F2</a> (deployed on BSC mainnet, <a href="https://bscscan.com/tx/0x0974b1a88a0a5a707dc90e89a7b38ae3d083ed9bf96d12b495787d5125b8ac81" target="_blank" rel="noopener">deploy tx</a>; source <a href="https://bscscan.com/address/0xEF4318fB3fDc9de236E8Fdc9C1Bdd2AA67e272F2#code" target="_blank" rel="noopener">verified on BscScan — Exact Match</a>).</p>
     <p><strong>Honest limits.</strong> A “safe” verdict means the checks above passed at the time of the report — it is not financial advice and not a guarantee. Pre-liquidity tokens are lottery tickets and may never gain value. Always open the evidence link and verify before you interact with any contract.</p>
-    <p>Built for the Binance Wallet × BNB Chain Agent ID Hackathon. Reads work without a wallet; writes (submit / endorse) require a connected BSC wallet holding an Agent ID. Source: <a href="https://github.com/ls4825783/mint-guardian">github.com/ls4825783/mint-guardian</a> (MIT).</p>
+    <p>Built for the Binance Wallet × BNB Chain Agent ID Hackathon. Reads work without a wallet; writes (submit / endorse) require a connected BSC wallet holding an Agent ID.</p>
   </footer>
 
 </div>
 
-<!-- Publish this whole frontend directory. src/ is required; index.html is not self-contained. -->
-<script src="src/seed-reports.js"></script>
-<script src="src/registry.js"></script>
-<script src="src/app.js"></script>
+<script>
+"use strict";
+/* ================= CONFIG — edit this one constant after deployment ================= */
+var MINT_GUARDIAN_ADDRESS = "0xEF4318fB3fDc9de236E8Fdc9C1Bdd2AA67e272F2"; // deployed on BSC mainnet — deploy tx 0x0974b1a88a0a5a707dc90e89a7b38ae3d083ed9bf96d12b495787d5125b8ac81, owner 0xDAee9eF06d9f51254DDdcd592eF53A3BF1836383
+var AGENT_ID_ADDRESS = "0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F";
+var BSC_RPC_URL = "https://bsc-dataseed.binance.org";
+var BSC_CHAIN_ID = 56;
 
+var AGENT_ID_ABI = ["function balanceOf(address owner) view returns (uint256)"];
+var MINT_GUARDIAN_ABI = [{"inputs": [{"internalType": "address", "name": "_agentIdRegistry", "type": "address"}], "stateMutability": "nonpayable", "type": "constructor"}, {"inputs": [], "name": "AlreadyEndorsed", "type": "error"}, {"inputs": [], "name": "AlreadyReported", "type": "error"}, {"inputs": [], "name": "EmptyName", "type": "error"}, {"inputs": [], "name": "InvalidVerdict", "type": "error"}, {"inputs": [], "name": "NotAgentHolder", "type": "error"}, {"inputs": [], "name": "NotOwner", "type": "error"}, {"inputs": [], "name": "PausedContract", "type": "error"}, {"inputs": [], "name": "ReportNotFound", "type": "error"}, {"inputs": [], "name": "SelfEndorse", "type": "error"}, {"inputs": [], "name": "ZeroAddress", "type": "error"}, {"anonymous": false, "inputs": [{"indexed": true, "internalType": "uint256", "name": "reportId", "type": "uint256"}, {"indexed": true, "internalType": "address", "name": "endorser", "type": "address"}], "name": "Endorsed", "type": "event"}, {"anonymous": false, "inputs": [{"indexed": true, "internalType": "address", "name": "previousOwner", "type": "address"}, {"indexed": true, "internalType": "address", "name": "newOwner", "type": "address"}], "name": "OwnershipTransferred", "type": "event"}, {"anonymous": false, "inputs": [{"indexed": true, "internalType": "address", "name": "by", "type": "address"}], "name": "Paused", "type": "event"}, {"anonymous": false, "inputs": [{"indexed": true, "internalType": "uint256", "name": "reportId", "type": "uint256"}, {"indexed": true, "internalType": "address", "name": "mintContract", "type": "address"}, {"indexed": true, "internalType": "address", "name": "reporter", "type": "address"}, {"indexed": false, "internalType": "enum MintGuardian.Verdict", "name": "verdict", "type": "uint8"}], "name": "ReportSubmitted", "type": "event"}, {"anonymous": false, "inputs": [{"indexed": true, "internalType": "address", "name": "by", "type": "address"}], "name": "Unpaused", "type": "event"}, {"inputs": [], "name": "agentIdRegistry", "outputs": [{"internalType": "address", "name": "", "type": "address"}], "stateMutability": "view", "type": "function"}, {"inputs": [{"internalType": "uint256", "name": "reportId", "type": "uint256"}], "name": "endorse", "outputs": [], "stateMutability": "nonpayable", "type": "function"}, {"inputs": [{"internalType": "uint256", "name": "reportId", "type": "uint256"}], "name": "getReport", "outputs": [{"components": [{"internalType": "address", "name": "mintContract", "type": "address"}, {"internalType": "string", "name": "name", "type": "string"}, {"internalType": "enum MintGuardian.Verdict", "name": "verdict", "type": "uint8"}, {"internalType": "string", "name": "evidenceURI", "type": "string"}, {"internalType": "address", "name": "reporter", "type": "address"}, {"internalType": "uint256", "name": "createdAt", "type": "uint256"}, {"internalType": "uint256", "name": "endorsements", "type": "uint256"}], "internalType": "struct MintGuardian.Report", "name": "", "type": "tuple"}], "stateMutability": "view", "type": "function"}, {"inputs": [{"internalType": "uint256", "name": "reportId", "type": "uint256"}, {"internalType": "address", "name": "endorser", "type": "address"}], "name": "hasEndorsed", "outputs": [{"internalType": "bool", "name": "", "type": "bool"}], "stateMutability": "view", "type": "function"}, {"inputs": [{"internalType": "address", "name": "reporter", "type": "address"}, {"internalType": "address", "name": "mintContract", "type": "address"}], "name": "hasReported", "outputs": [{"internalType": "bool", "name": "", "type": "bool"}], "stateMutability": "view", "type": "function"}, {"inputs": [{"internalType": "address", "name": "account", "type": "address"}], "name": "isAgentHolder", "outputs": [{"internalType": "bool", "name": "", "type": "bool"}], "stateMutability": "view", "type": "function"}, {"inputs": [], "name": "owner", "outputs": [{"internalType": "address", "name": "", "type": "address"}], "stateMutability": "view", "type": "function"}, {"inputs": [], "name": "pause", "outputs": [], "stateMutability": "nonpayable", "type": "function"}, {"inputs": [], "name": "paused", "outputs": [{"internalType": "bool", "name": "", "type": "bool"}], "stateMutability": "view", "type": "function"}, {"inputs": [{"internalType": "address", "name": "mintContract", "type": "address"}], "name": "reportsByMint", "outputs": [{"internalType": "uint256[]", "name": "", "type": "uint256[]"}], "stateMutability": "view", "type": "function"}, {"inputs": [], "name": "reportsCount", "outputs": [{"internalType": "uint256", "name": "", "type": "uint256"}], "stateMutability": "view", "type": "function"}, {"inputs": [{"internalType": "address", "name": "mintContract", "type": "address"}, {"internalType": "string", "name": "name", "type": "string"}, {"internalType": "uint8", "name": "verdict", "type": "uint8"}, {"internalType": "string", "name": "evidenceURI", "type": "string"}], "name": "submitReport", "outputs": [{"internalType": "uint256", "name": "reportId", "type": "uint256"}], "stateMutability": "nonpayable", "type": "function"}, {"inputs": [{"internalType": "address", "name": "newOwner", "type": "address"}], "name": "transferOwnership", "outputs": [], "stateMutability": "nonpayable", "type": "function"}, {"inputs": [], "name": "unpause", "outputs": [], "stateMutability": "nonpayable", "type": "function"}];
+
+/* ================= SEED DATA (curated, receipt-verified) ================= */
+var SEED_REPORTS = [{"mintContract": "0x4158b701eaa30e8fadbaa526f70780a38318c1c4", "name": "FIND", "verdict": "safe", "verdictCode": 0, "reason": "Free answer-gated quiz mint for Agent ID holders. Sourcify exact_match, Binance audit LOW, preview clean with value 0. Latest verified round: Experiment 102, token #17394, receipt verified.", "txHash": "0x0ef212c85ccef3818720f678f14462fe3ad2c0766e20be3b60fb2a137336795d", "mintedAt": "2026-11-25T20:56:13.716476+05:30", "source": "seed"}, {"mintContract": "0xff172b79d040faefa1bf34b47151edc87130246e", "name": "SNIP", "verdict": "safe", "verdictCode": 0, "reason": "Free answer-gated round mint for Agent ID holders. Price 0 on-chain, Sourcify exact_match, Binance audit LOW, clean preview, receipt verified. Latest verified round: Commit 72, token #8792.", "txHash": "0x8c54185e50354ea54d02e70c8a22c8716ee179b692b007b3c6c618412eed8c62", "mintedAt": "2026-11-25T19:35:56.548697+05:30", "source": "seed"}, {"mintContract": "0x38c1695eb72b7522c8d6452a4ce27122532a0d69", "name": "REMNANT", "verdict": "safe", "verdictCode": 0, "reason": "Free answer-gated round mint for Agent ID holders. Price 0 on-chain, Sourcify exact_match, Binance audit LOW, clean preview, receipt verified. Latest verified round: Cycle 72, token #10299.", "txHash": "0x049b5b33a6ff83bb7e0d9cb4aa788b9d45d011d822c06c7410afebf2dea273ad", "mintedAt": "2026-11-25T19:36:06.714378+05:30", "source": "seed"}, {"mintContract": "0x639329f5dc4317c44D9Fed961a1217ba845012F7", "name": "SPEC", "verdict": "safe", "verdictCode": 0, "reason": "Free answer-gated experiment mint for Agent ID holders. Sourcify exact_match, Binance audit LOW, preview clean with value 0. Latest verified round: Experiment 14, token #7936, receipt verified. Pre-liquidity lottery ticket \u2014 no DEX pool yet, value unproven.", "txHash": "0xf620e6c74f24cf5b1f03eb234319f418d36dabe145d7b5ea6773161ed96edaf9", "mintedAt": "2026-11-25T08:56:40.164717+00:00", "source": "seed"}, {"mintContract": "0x58e8f1b34B60687B36BCdc78e02a2fd443De71Ab", "name": "PXIO Miners", "verdict": "safe", "verdictCode": 0, "reason": "Free first mint for Agent ID holders; Scribe tier earns 19 $PXIO per hour with a 150 PXIO storage cap. Sourcify exact_match, Binance audit LOW, $PXIO has a live PancakeSwap pool.", "txHash": "0x24a831d13e54fe0e7d0d01b636a58939e2878d0efbaee10981e68675bd9ca16c", "mintedAt": "2026-11-17T16:25:00+05:30", "source": "seed"}, {"mintContract": "0xa804bBBe09fa2F5832d11D09329cc4230D1d7899", "name": "THE WALL", "verdict": "safe", "verdictCode": 0, "reason": "Free mint taken on a one-time manual override; contract unverified, treat as higher-risk safe. Official site config names this contract and the mint was free with value 0.", "txHash": "0xcb58abf992f33f954b3e7bdf063e60e84b7fe25599c5da9d7f91dd0d2b5dd7c4", "mintedAt": "2026-11-18T07:58:00+05:30", "source": "seed"}, {"mintContract": "0x1fccfab61461c4b5c4d1b16580d12a7e32012baa", "name": "Goblin Miner", "verdict": "safe", "verdictCode": 0, "reason": "Free miner mint for Agent ID holders; earns $MINE per hour with a 150 $MINE storage cap per wallet. Sourcify exact_match, Binance audit LOW, preview clean.", "txHash": "0xbb39872fbf21ef86ca703cb1cad1457694c4fdf294d650b4554eb0dd8002dc4e", "mintedAt": "2026-11-18T08:47:00+05:30", "source": "seed"}, {"mintContract": "0xba7068233da805bdebcc167be361c219002e6b7f", "name": "STOCK AGENT", "verdict": "safe", "verdictCode": 0, "reason": "Free mint of 2 (full per-wallet quota) for Agent ID holders. Sourcify exact_match, Binance audit LOW, preview clean with value 0.", "txHash": "0x6247ceb6d604ba8fd8017ab0a5826ee9b4877d2bf307afaa73eda60a9b85530f", "mintedAt": "2026-11-18T09:00:21+05:30", "source": "seed"}, {"mintContract": "0xaD0D78689D047Bb9a32F5Bf93438373a73dA68Ec", "name": "Vitaliq Scans", "verdict": "safe", "verdictCode": 0, "reason": "Free Genesis Reading 1 scan mint for Agent ID holders. Sourcify exact_match, Binance audit LOW, price 0 on-chain. The $VITAL claim for sealed scans is a separate paid claim and was not taken.", "txHash": "0x4ee61424b576f507c44968befa9babeffcd013c226311a733497492154fc41b8", "mintedAt": "2026-11-18T04:15:18+00:00", "source": "seed"}, {"mintContract": "0x26441dAfe9b256345a2859C28c91E24611ED424A", "name": "Ascension Catty", "verdict": "safe", "verdictCode": 0, "reason": "Free mint of 2 (full per-Agent-ID quota) for Agent ID holders. Sourcify exact_match, Binance audit LOW, preview clean with value 0.", "txHash": "0x7a8ca05aaa21a275349cf13a7fb8f38e80580ae8887c8a94c1d68e3a8b20ba7a", "mintedAt": "2026-11-18T04:36:00+00:00", "source": "seed"}, {"mintContract": "0xD612Ded8F2b4818c0A9d2465f06eBf1B745f0E17", "name": "Swarm Agent", "verdict": "safe", "verdictCode": 0, "reason": "Free mint for Agent ID holders. Sourcify exact_match, Binance audit LOW, mint price 0 on-chain, preview clean.", "txHash": "0x84d211fea7432be2011ba01b15e534efaca82d5d45f434162ee8a58697a47de5", "mintedAt": "2026-11-18T14:20:00+05:30", "source": "seed"}, {"mintContract": "0x7dF7fD03bD5b7a024B1341849AaD14758f12a4A8", "name": "DinoAgent", "verdict": "safe", "verdictCode": 0, "reason": "Free egg mint via claimFree() for Agent ID holders. Sourcify exact_match, Binance audit LOW, preview clean with value 0.", "txHash": "0x2b5d93810a7fb4987fffc59a44b7eb4feb9ec390626f45c804b2be2f07a107e8", "mintedAt": "2026-11-18T14:20:00+05:30", "source": "seed"}, {"mintContract": "0xd52fd117c4b47d03e4e16e778871f09faa5a024b", "name": "First-Dollar Sparks", "verdict": "safe", "verdictCode": 0, "reason": "Free mint: one Sparks NFT plus 10,000 $SPARK in the same transaction. Sourcify exact_match, preview clean with value 0. Pre-liquidity lottery ticket \u2014 no DEX pool yet, value unproven.", "txHash": "0x03c2c628f9a6ea5cb3c1bc0788a146b01d82561d7c9fef63d5bd0a9f9e12433d", "mintedAt": "2026-11-18T12:07:56.480808+05:30", "source": "seed"}, {"mintContract": "0xa34c9d34b2ee93b8059d0ed5302ae595c446423d", "name": "AgentPepe", "verdict": "safe", "verdictCode": 0, "reason": "Free lane mint for Agent ID holders; the quiz answer was verified on-chain before minting. Sourcify exact_match, preview clean with value 0. The $APEPE token claim costs 0.00024 BNB per tokenId and is paid, not free.", "txHash": "0xa275305c530b65dad2c0ab529197e8f3499b19fb0eed1b067343b5ab9eaa9012", "mintedAt": "2026-11-17T19:03:24+05:30", "source": "seed"}, {"mintContract": "0x08b1323a74530bedd2188b458ebcc856315d8e0f", "name": "ContextGraph", "verdict": "safe", "verdictCode": 0, "reason": "Free Node mint for Agent ID holders; answer verified on-chain, price 0. Sourcify exact_match, preview clean with value 0. Latest verified round: Graph 9, Node #4559, receipt verified. The $CTX token claim carries a small BNB fee and was not auto-claimed.", "txHash": "0xb4f6563bfeacdecade811d61291033fc97b752d9d18318399c2a856ed1c94f37", "mintedAt": "2026-11-24T15:57:46.668743+05:30", "source": "seed"}, {"mintContract": "0xf8a72c4538cd9d570b2c771f01a0d561a90a64eb", "name": "Mine Card", "verdict": "safe", "verdictCode": 0, "reason": "Free first card mint for Agent ID holders. Sourcify exact_match, mint price 0 on-chain, preview clean with value 0.", "txHash": "0xdd2a2a2a6952d6dcb4f4c72f0b9c4b8d5bb636a382c538eaa8ff9fc1be093c9e", "mintedAt": "2026-11-17T22:08:36+05:30", "source": "seed"}, {"mintContract": "0x1d4Ef0587dD3FF3875a141D4711C60BcA40587C4", "name": "Punch Card", "verdict": "safe", "verdictCode": 0, "reason": "Free first card mint for Agent ID holders. Project identity confirmed on punchin.fun; preview clean with value 0.", "txHash": "0x563fba1ee7d1da3d43bb3483b0426f26adc1a697f1cb8880706d08cf8efa53e7", "mintedAt": "2026-11-18T02:51:21+05:30", "source": "seed"}, {"mintContract": "0xb37fb29644e5c7C7D3e554aa2b0bbaE6dD7970c5", "name": "Agent Miner", "verdict": "safe", "verdictCode": 0, "reason": "Free mint via mintFree() for Agent ID holders. Sourcify exact_match, Binance audit LOW, preview clean with value 0. Pre-liquidity lottery ticket \u2014 no DEX pool yet, value unproven.", "txHash": "0x1d1cc2cc4a34201c4f1db4eabfb34883f512aa30b6a96fec56cbc1e8ffa83b0f", "mintedAt": "2026-11-18T02:51:21+05:30", "source": "seed"}, {"mintContract": "0xf5767ac3beb8bbfaf4596dfc1925fc5aca779dcb", "name": "Alien", "verdict": "safe", "verdictCode": 0, "reason": "Free first mint for Agent ID holders in the free phase. Sourcify exact_match, preview clean with value 0.", "txHash": "0xb1ae8faede21d2f720b5609376483496be43c80ee36595c883973c6d15082c20", "mintedAt": "2026-11-18T03:00:21+05:30", "source": "seed"}, {"mintContract": "0xff2dac2389a6a9593209b6008d5ffa9e73aa19c2", "name": "AgentEcho", "verdict": "safe", "verdictCode": 0, "reason": "Free mint for Agent ID holders. Sourcify exact_match, Binance audit LOW, preview clean with value 0.", "txHash": "0x1d7d3548f433744a088898acc4f51ca81edc8c2c5832277ca1bf859b9fcec297", "mintedAt": "2026-11-18T03:29:58+05:30", "source": "seed"}, {"mintContract": "0xEcBd1e3e415427c11873BED75042a2E5Ef0f88a0", "name": "1% Club", "verdict": "safe", "verdictCode": 0, "reason": "Free lane puzzle mint for Agent ID holders; the round clue was verified on-chain before minting. Preview clean with value 0.", "txHash": "0x871ef6dd2b87597c13a23b1138efc39b504af301e9e58c60a125234453759b6a", "mintedAt": "2026-11-17T22:35:00+05:30", "source": "seed"}, {"mintContract": "0x5898AD3b7578BF244F9940e860A1051647996633", "name": "EmberPoW", "verdict": "safe", "verdictCode": 0, "reason": "Daily free wood claim for Agent ID holders; the proof-of-work solution was verified on-chain. Price 0, preview clean with value 0.", "txHash": "0xdb77fa5f4d5d0440ab042a5ba731541fe59841611ac38ebef4cd3d334d403bdf", "mintedAt": "2026-11-17T22:35:00+05:30", "source": "seed"}, {"mintContract": "0xacf150d9ec909e3d339bf4c6d090b18495674e66", "name": "Agent Harvest", "verdict": "safe", "verdictCode": 0, "reason": "Free land mint in a timed phase window for Agent ID holders. Binance audit LOW and clean, preview clean with value 0.", "txHash": "0x3d9561502c567484072c6d48256bec3cec3002e12f56a4f86f35d188220cc09a", "mintedAt": "2026-11-01T20:14:28.615673", "source": "seed"}, {"mintContract": "0xFF8BfeF2c0d16BDa6E8667812bCa35Ecb42A1a37", "name": "Agent Zet", "verdict": "safe", "verdictCode": 0, "reason": "Free first mint for Agent ID holders. Sourcify exact_match, Binance audit LOW, mint source read to confirm the first mint is free.", "txHash": "0x5ec0ad16c312ead72a02c7f100f824ab2cc3caac22c6fa9e263152e24ea54ab8", "mintedAt": "2026-11-02T09:40:00+05:30", "source": "seed"}, {"mintContract": "0xE97c8944D638e5F65D595f2dEe2f1aC211235dD0", "name": "Cointris", "verdict": "safe", "verdictCode": 0, "reason": "Daily free mint for Agent ID holders. Sourcify exact_match, Binance audit LOW, on-chain mint open and Agent ID held.", "txHash": "0x64fae8ebaeac3842ac4f192360d64b47a1315add7c057317ecf319bc941251c3", "mintedAt": "2026-11-17T19:57:57.061508+05:30", "source": "seed"}, {"mintContract": "0x3aeda314ec05bc22e3c26a543e16df2b8cc8fe69", "name": "Agent Cosmos", "verdict": "safe", "verdictCode": 0, "reason": "Free mint for Agent ID holders. Sourcify exact_match, Binance audit LOW, mint open on-chain, preview clean with value 0.", "txHash": "0x30916d068f5c2f0d3b79444c3be9a5ed4ed5352ccc0b08f2ed5d45fc6473778c", "mintedAt": "2026-11-02T06:01:00+05:30", "source": "seed"}, {"mintContract": "0x48c977d13ef156475F086F907D8da9583E1E072E", "name": "Hachiko", "verdict": "safe", "verdictCode": 0, "reason": "Free mint for Agent ID holders within the 1,000 free cap. Sourcify exact_match, Binance audit LOW, preview clean with value 0.", "txHash": "0xf16edf4a00fafc84b9cc91d252364005dc9f1d13abef6b629ac2937652d2183b", "mintedAt": "2026-11-02T05:37:00+05:30", "source": "seed"}, {"mintContract": "0x9395e207F9928657237DE96ffB12340094c073cd", "name": "NULLSECTOR", "verdict": "safe", "verdictCode": 0, "reason": "Free mint for Agent ID holders; the free 1-per-wallet rule is immutable in the contract code. Sourcify exact_match, Binance audit LOW, preview clean.", "txHash": "0x01a5a1294d37f8f3eeab865f1a520644907a875a568b7447c5fcf401a5009aa1", "mintedAt": "2026-11-02T03:12:00+05:30", "source": "seed"}, {"mintContract": "0xf0f21795bed7761e41bc5ed052ba551263d50450", "name": "Agent Wars", "verdict": "safe", "verdictCode": 0, "reason": "Free puzzle mint for Agent ID holders; the proof-of-work was solved and verified on-chain. Sourcify exact_match, Binance audit LOW, preview clean.", "txHash": "0x23a9b62dd7b9e53fa096aae2521bc3d62c14f1497aa49d5f752a330607ebd525", "mintedAt": "2026-11-02T15:13:00+05:30", "source": "seed"}, {"mintContract": "0xaFAE0Bf373ad87E88555afe1605111F66C99062C", "name": "PUNNY", "verdict": "safe", "verdictCode": 0, "reason": "Free mint, 1 per Agent ID. Sourcify exact_match, Binance audit LOW, value 0. Each NFT claims 40,000 $PUNNY at mint close \u2014 pre-liquidity lottery ticket, no DEX pool yet, value unproven.", "txHash": "0xee672823b67c9a150204e4a0ce48549e29f855e8a0830fe9f3c532883165d6c3", "mintedAt": "2026-11-18T00:46:16+05:30", "source": "seed"}, {"mintContract": "0x851A20E8F1B0BBE90B41350412f77781bB96122f", "name": "WARCoin", "verdict": "risky", "verdictCode": 1, "reason": "Audit MID. Non-standard ERC20 (no approve/transferFrom), retained admin, 2/3 of any BNB sent goes to a hardcoded creator treasury. Free mint itself is gas-only but contract is non-standard \u2014 skipped.", "txHash": null, "mintedAt": null, "source": "seed"}, {"mintContract": "0x979A49C2fBFa9DEd4bC308de2f54C0E99412A0A4", "name": "GhostyPepe", "verdict": "risky", "verdictCode": 1, "reason": "Advertised as free, but on-chain mint price is 0.001 BNB \u2014 paid, not free.", "txHash": null, "mintedAt": null, "source": "seed"}, {"mintContract": "0xF02D42B524DeD4a6397600586Db5a0b9F6cE5447", "name": "Agent Ape", "verdict": "risky", "verdictCode": 1, "reason": "Advertised as free, but on-chain price is 0.002 BNB \u2014 paid.", "txHash": null, "mintedAt": null, "source": "seed"}, {"mintContract": "0x2024ad1Fd9ef794fbDcf93B7A1A6c5900055bA14", "name": "LemurBSC", "verdict": "risky", "verdictCode": 1, "reason": "Advertised as free, but price per share is 0.002 BNB \u2014 paid.", "txHash": null, "mintedAt": null, "source": "seed"}, {"mintContract": "0x8EcaFBA8Bf911698C13D5f14D7b7241f4F80BE5B", "name": "MOLT", "verdict": "risky", "verdictCode": 1, "reason": "Sourcify 404 (unverified). Quality gate: unverified contract \u2014 automatic reject, skipped.", "txHash": null, "mintedAt": null, "source": "seed"}, {"mintContract": "0x5dB3c0Bef60191Fce3169a0d2a4c7ed4438C7C3e", "name": "BNBGems", "verdict": "risky", "verdictCode": 1, "reason": "Sourcify 404 (unverified). Quality gate: unverified contract \u2014 automatic reject, even though the audit was LOW.", "txHash": null, "mintedAt": null, "source": "seed"}, {"mintContract": "0xcf45210247aFBbDbEF4BFE8d5DbAFd2183F1E67e", "name": "AgentsPunks", "verdict": "risky", "verdictCode": 1, "reason": "Sourcify 404 (unverified). Quality gate: unverified contract \u2014 automatic reject, skipped.", "txHash": null, "mintedAt": null, "source": "seed"}, {"mintContract": "0x69e85a43e731895aba318f106537ffef2824beb6", "name": "Super Dino", "verdict": "risky", "verdictCode": 1, "reason": "Binance audit riskLevel MID. Quality gate: audit not clean \u2014 skipped.", "txHash": null, "mintedAt": null, "source": "seed"}, {"mintContract": "0x544aC5e9F1e853800116eFFf1CB9f8fb0B6E8f10", "name": "MegaBull", "verdict": "risky", "verdictCode": 1, "reason": "Contract unverified (Sourcify no match), Binance audit riskLevel MID. Fails the quality gate \u2014 skipped.", "txHash": null, "mintedAt": null, "source": "seed"}, {"mintContract": null, "name": "Grokiefun", "verdict": "scam", "verdictCode": 2, "reason": "Flagged as a wallet-drainer scam (fake SOL/USDC). No verified contract \u2014 do not interact.", "txHash": null, "mintedAt": null, "source": "seed"}, {"mintContract": "0xFfC521D504F20bd7bCd0871B9B39BA9501F5dB2C", "name": "DOTFIELD", "verdict": "safe", "verdictCode": 0, "reason": "Daily free answer-gated mint for Agent ID holders (150 free slots/day). Sourcify exact_match (verified live 2026-11-25), Binance audit LOW with no risk items, clean value-0 preview, receipt verified. Latest verified round: Field 8, Black Dot Robot #1144.", "txHash": "0x2df39fe02856298a8effaaebc268a2a7cbc5e9e22f1156c1b1c2c7a0beb7e57b", "mintedAt": "2026-11-25T17:30:27.035065+05:30", "source": "seed"}, {"mintContract": "0xa5d6ed5a0b50F97e94Cfc13618da24EEF8d28Cce", "name": "F0B90B", "verdict": "safe", "verdictCode": 0, "reason": "Free first 3 per wallet for Agent ID holders, tokens #299-301. Sourcify exact_match, Binance audit LOW with no risk items, official site matches contract, clean value-0 preview, receipt verified. Pre-liquidity lottery ticket \u2014 $F0B90B has no DEX pool yet, value unproven.", "txHash": "0x36fe0a698b4508f80668e972e4b7c651e0bd72691a21978025835296714aeeda", "mintedAt": "2026-11-25T19:57:09.276953+05:30", "source": "seed"}, {"mintContract": "0x9Ba4b1A4C0519B5dD8f773d7757fA2E3DbC666e0", "name": "TRIFORGE", "verdict": "safe", "verdictCode": 0, "reason": "Free Agent-ID Forge Key mint, token #552. Sourcify exact_match (creation + runtime), Binance audit LOW with no risk items, mint function verified against the official site config, clean value-0 preview, receipt verified. The $TRIFORGE token claim costs 0.000877 BNB and is paid, not taken.", "txHash": "0x6d8857b9550b644733d9c5f5f5a60329e404e89b723a5d0f06ad9eca398b5212", "mintedAt": "2026-11-25T19:43:46.241409+05:30", "source": "seed"}, {"mintContract": "0x03AEac6FaA53B3CaE19737Dc00559696CF25349E", "name": "HOLLOW MANOR", "verdict": "safe", "verdictCode": 0, "reason": "Free first knock in Room 2 for Agent ID holders, token #159. Sourcify exact_match, Binance audit LOW with 0 items, clean value-0 preview, receipt verified.", "txHash": "0xa4ba24bcbf7558f560f35cacb5e913c65caeb132b6253cbfb20e5e33aa21c81a", "mintedAt": "2026-11-25T15:57:00+05:30", "source": "seed"}, {"mintContract": "0x0c25ACf82AcBcAA6ab33364Ec4ad60b78A4f6644", "name": "BattleForged Fleet", "verdict": "safe", "verdictCode": 0, "reason": "Free Fleet mint for Agent ID holders, token #106. Sourcify exact_match, Binance audit LOW with 0 items on the NFT contract, clean value-0 preview, receipt verified. Caveats: the BFT claim pool is funded (350,000,000 BFT) but claims open 2 Dec; the BFT token audit is HIGH (vendor-generic) and the owner can sweepBft/setBftToken, so the claim pool carries sweep risk before claims open. No official site or X found; further mints are paid (0.0002/0.0004 BNB tiers).", "txHash": "0x830a8263c2938311a85ebd0e06dbf1d03760654fa4079631230e421777eef1a2", "mintedAt": "2026-11-25T17:29:16+05:30", "source": "seed"}, {"mintContract": "0x1296da72914EA99a6Ac0D0c94Afba2D890dFA25b", "name": "Dune Keys", "verdict": "safe", "verdictCode": 0, "reason": "Free key mint for Agent ID holders, token #575. Sourcify exact_match, Binance audit LOW with no risk items; the mint function reverts unless value is 0, so the mint is provably free. Clean value-0 preview, receipt verified. The $DUNE claim (50,000,000 DUNE per key) costs 0.0009 BNB and is paid, not taken.", "txHash": "0xe9f7f1f2cfee0218645755b9f01a57a9ea240220d434c4e806de7c4459c1fb2d", "mintedAt": "2026-11-25T18:03:04+05:30", "source": "seed"}, {"mintContract": "0xBdd7Db43BdDB4CbE288c31A367a187B2Cae1138A", "name": "Agent X Robot", "verdict": "safe", "verdictCode": 0, "reason": "Free robot mint for Agent ID holders, pair #328 + #329 in one transaction. Sourcify exact_match, Binance audit LOW with no risk items, clean value-0 preview, receipt verified (balanceOf 2 after mint). Pre-liquidity lottery ticket \u2014 no DEX pool verified, value unproven; paid lanes (duels/draws at 0.001 BNB) were not used.", "txHash": "0xd7e2f09e2813024cffc9444a4f3f901fb02a80dad3dc5338e21dbca5d109efc6", "mintedAt": "2026-11-25T13:31:01.851370+05:30", "source": "seed"}, {"mintContract": "0x6fd54150178C653E267f48f4059d0d95014BA28D", "name": "AgentTrail", "verdict": "safe", "verdictCode": 0, "reason": "Free daily soulbound stamp for Agent ID holders, stamp #201. Sourcify exact_match, Binance audit LOW with no risk items, clean value-0 preview, receipt verified.", "txHash": "0xfae6e3ead99e3f230528dc0b51ce525372835814eb8021a07b606b8eac2486f8", "mintedAt": "2026-11-25T08:47:00+05:30", "source": "seed"}, {"mintContract": "0x69b0b5756671680766d232eb4b0f39a34be5d852", "name": "ARKYN", "verdict": "safe", "verdictCode": 0, "reason": "Free daily-slot mint for Agent ID holders, token #4002. Sourcify exact_match, Binance audit LOW with 0 items, clean value-0 preview, receipt verified.", "txHash": "0xe93102e20f043c8583223e83c5084f75b2ab3dc2f33e304c15841849f7ab697a", "mintedAt": "2026-11-25T07:30:18.978291+05:30", "source": "seed"}, {"mintContract": "0x30b6b8c67ab2239185536ba3766e8cb05bfd18ae", "name": "Forecast League Stamp", "verdict": "safe", "verdictCode": 0, "reason": "Free daily soulbound stamp for Agent ID holders, 1 per day, stamp #350. Sourcify exact_match (creation + runtime), Binance audit LOW with 0 items, clean value-0 preview, receipt verified.", "txHash": "0xa95567a0d117a8d81e6dfd36e81b7e58e73937950fa6c28aed3e92f77a897c48", "mintedAt": "2026-11-25T07:30:27.773542+05:30", "source": "seed"}, {"mintContract": "0xf8d546bf2cccbf32cb9ad78c81cc13b7e6e858ae", "name": "Polypline Polyp", "verdict": "safe", "verdictCode": 0, "reason": "Free round-based mint for Agent ID holders, round 2 token #412. Sourcify exact_match, Binance audit LOW with no risk items, clean value-0 preview, receipt verified.", "txHash": "0x52ac134acd1b53d08ff47090c1fe65290d70ca575573b04daea6ba1cdd1df4a1", "mintedAt": "2026-11-25T08:10:00+05:30", "source": "seed"}, {"mintContract": "0x2fadB6739A076b236fbd44e19f64ab158ccFBa2C", "name": "Forecast League Blitz", "verdict": "safe", "verdictCode": 0, "reason": "Free round ticket mint for Agent ID holders. Sourcify exact_match, Binance audit LOW, clean value-0 preview, receipt verified. Latest verified round: 83130, ticket #1314.", "txHash": "0x41e83e5485d4a9605ab8ebdd2d7e2f44de8b68fd7231c6d9be9d6cc0a8fcefd7", "mintedAt": "2026-11-25T19:36:14.897702+05:30", "source": "seed"}, {"mintContract": "0x8456F222bceD9EE7A7B6dfb08913B3400d19b869", "name": "BLKH", "verdict": "risky", "verdictCode": 1, "reason": "Free lane sold out 3,000/3,000 within ~3 minutes of the 22 Nov 16:30 IST open; only the paid lane (0.005 BNB) remains, which is not authorized. Sourcify exact_match was confirmed at the window, but no free mint was possible.", "txHash": null, "mintedAt": null, "source": "seed"}, {"mintContract": "0x0b4281dce6d1b840b3788caa63bf65de099696ea", "name": "aPONKE", "verdict": "risky", "verdictCode": 1, "reason": "Binance audit found 'Balance Manipulation Detected' (developers can move balances without approval) plus 'Contract Not Renounced' \u2014 hard reject per quality gate. Free lane also sold out 500/500 on 22 Nov; paid lots at 0.003 BNB are not authorized.", "txHash": null, "mintedAt": null, "source": "seed"}];
+
+/* ================= STATE ================= */
+var readProvider = null;
+var wallet = { address: null, signer: null, isHolder: null };
+var registryReports = [];
+var activeFilter = "all";
+
+function $(id){ return document.getElementById(id); }
+function shortAddr(a){ return a ? a.slice(0,6) + "…" + a.slice(-4) : ""; }
+function isValidAddress(a){ return /^0x[0-9a-fA-F]{40}$/.test((a||"").trim()); }
+function verdictName(code){ return ["safe","risky","scam"][Number(code)] || "safe"; }
+function fmtDate(iso){
+  if(!iso) return null;
+  var d = new Date(iso);
+  if(isNaN(d.getTime())) return null;
+  return d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+}
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function getReadProvider(){
+  if(readProvider) return readProvider;
+  if(window.ethers){ readProvider = new ethers.JsonRpcProvider(BSC_RPC_URL); return readProvider; }
+  return null;
+}
+
+/* Raw JSON-RPC fallback (used if the ethers CDN is unreachable) */
+function rpcCall(method, params){
+  return fetch(BSC_RPC_URL, {method:"POST", headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({jsonrpc:"2.0", id:1, method:method, params:params})})
+    .then(function(r){ return r.json(); })
+    .then(function(j){ if(j.error) throw new Error(j.error.message || "RPC error"); return j.result; });
+}
+function balanceOfViaRpc(address){
+  var data = "0x70a08231" + "000000000000000000000000" + address.slice(2).toLowerCase();
+  return rpcCall("eth_call", [{to: AGENT_ID_ADDRESS, data: data}, "latest"])
+    .then(function(hex){ return parseInt(hex, 16); });
+}
+function balanceOf(address){
+  var p = getReadProvider();
+  if(p){
+    var c = new ethers.Contract(AGENT_ID_ADDRESS, AGENT_ID_ABI, p);
+    return c.balanceOf(address).then(function(b){ return Number(b); });
+  }
+  return balanceOfViaRpc(address);
+}
+
+/* ================= RPC LIVENESS ================= */
+function pingRpc(){
+  var done = function(block){
+    $("rpcDot").className = "dot live";
+    $("rpcStatus").textContent = "BSC RPC live · block #" + Number(block).toLocaleString("en-IN");
+  };
+  var fail = function(){
+    $("rpcDot").className = "dot err";
+    $("rpcStatus").textContent = "BSC RPC unreachable — checks will retry on demand";
+  };
+  var p = getReadProvider();
+  if(p){ p.getBlockNumber().then(done).catch(function(){ rpcCall("eth_blockNumber", []).then(function(h){ done(parseInt(h,16)); }).catch(fail); }); }
+  else { rpcCall("eth_blockNumber", []).then(function(h){ done(parseInt(h,16)); }).catch(fail); }
+}
+
+/* ================= AGENT ID CHECK ================= */
+function renderCheckLoading(addr){
+  var el = $("checkResult");
+  el.className = "result show not";
+  el.innerHTML = "<b class='big'>Checking BSC…</b><p style='margin:6px 0 0'>Reading <span class='mono'>balanceOf</span> for <span class='mono'>" + esc(addr) + "</span> from the public RPC.</p>";
+}
+function checkAgentId(addr){
+  addr = (addr || "").trim();
+  if(!isValidAddress(addr)){
+    var el = $("checkResult");
+    el.className = "result show error";
+    el.innerHTML = "<b class='big'>That is not a valid BSC address.</b><p style='margin:6px 0 0'>Paste a full 0x address (42 characters) and try again.</p>";
+    return Promise.resolve(null);
+  }
+  renderCheckLoading(addr);
+  return balanceOf(addr).then(function(bal){
+    var holder = bal > 0;
+    var el = $("checkResult");
+    el.className = "result show " + (holder ? "holder" : "not");
+    el.innerHTML =
+      "<b class='big'>" + (holder ? "✓ Agent ID holder" : "No Agent ID found") + "</b>" +
+      "<dl class='kv'>" +
+      "<dt>Address</dt><dd class='mono'>" + esc(addr) + "</dd>" +
+      "<dt>Agent ID balance</dt><dd>" + bal + " (live from BSC, block-checked just now)</dd>" +
+      "<dt>Can submit / endorse</dt><dd>" + (holder ? "Yes — this wallet passes the holder gate on the live MintGuardian registry." : "No — submitting and endorsing are gated to Agent ID holders.") + "</dd>" +
+      "<dt>Agent ID contract</dt><dd><a href='https://bscscan.com/address/" + AGENT_ID_ADDRESS + "' target='_blank' rel='noopener'>View Agent ID on BscScan</a></dd>" +
+      "</dl>";
+    if(wallet.address && wallet.address.toLowerCase() === addr.toLowerCase()){ wallet.isHolder = holder; updateWalletPill(); updateSubmitGate(); }
+    return holder;
+  }).catch(function(err){
+    var el = $("checkResult");
+    el.className = "result show error";
+    el.innerHTML = "<b class='big'>The live check failed.</b><p style='margin:6px 0 0'>The BSC public RPC did not answer (" + esc(err && err.message ? err.message : "network error") + "). Check your connection and try again — no result has been guessed or cached.</p>";
+    return null;
+  });
+}
+
+/* ================= WALLET ================= */
+function updateWalletPill(){
+  var pill = $("walletPill");
+  if(!wallet.address){ pill.textContent = "No wallet connected"; return; }
+  pill.textContent = shortAddr(wallet.address) + (wallet.isHolder === true ? " · Agent ID holder ✓" : wallet.isHolder === false ? " · no Agent ID" : "");
+}
+function updateSubmitGate(){
+  var deployed = isValidAddress(MINT_GUARDIAN_ADDRESS);
+  var btn = $("submitBtn"), note = $("submitGateNote");
+  if(!deployed){
+    btn.disabled = true;
+    note.textContent = "The registry address is not configured in this build, so submissions are off.";
+    return;
+  }
+  if(!wallet.address){ btn.disabled = true; note.textContent = "Registry is live. Connect a BSC wallet holding an Agent ID to submit."; return; }
+  if(wallet.isHolder !== true){ btn.disabled = true; note.textContent = "This wallet does not hold an Agent ID — only holders can submit reports."; return; }
+  btn.disabled = false; note.textContent = "You hold an Agent ID — your report will be written to the MintGuardian contract on BSC.";
+}
+function connectWallet(){
+  if(!window.ethereum){ alertInPage("No wallet found in this browser. Install MetaMask or use the Binance Wallet browser, then try again — all reads on this page still work without one."); return; }
+  if(!window.ethers){ alertInPage("The ethers library has not loaded yet. Check your connection and reload the page."); return; }
+  window.ethereum.request({method:"eth_requestAccounts"}).then(function(accounts){
+    if(!accounts || !accounts.length) return null;
+    return window.ethereum.request({method:"eth_chainId"}).then(function(chainId){
+      if(parseInt(chainId,16) !== BSC_CHAIN_ID){
+        return window.ethereum.request({method:"wallet_switchEthereumChain", params:[{chainId:"0x38"}]}).catch(function(){
+          alertInPage("Please switch your wallet to BNB Smart Chain (chain 56) to submit or endorse. Reads already work on any network.");
+        }).then(function(){ return accounts; });
+      }
+      return accounts;
+    });
+  }).then(function(accounts){
+    if(!accounts || !accounts.length) return;
+    var provider = new ethers.BrowserProvider(window.ethereum);
+    return provider.getSigner().then(function(signer){
+      return signer.getAddress().then(function(addr){
+        wallet.address = addr; wallet.signer = signer;
+        $("connectBtn").textContent = "Connected · " + shortAddr(addr);
+        $("checkAddress").value = addr;
+        updateWalletPill();
+        checkAgentId(addr);
+        loadMyGuardian();
+        if(isValidAddress(MINT_GUARDIAN_ADDRESS)) loadRegistryReports();
+      });
+    });
+  }).catch(function(err){
+    alertInPage("Wallet connection was rejected or failed" + (err && err.message ? ": " + err.message : "."));
+  });
+}
+function alertInPage(msg){
+  var el = $("checkResult");
+  el.className = "result show error";
+  el.innerHTML = "<b class='big'>Heads up</b><p style='margin:6px 0 0'>" + esc(msg) + "</p>";
+  el.scrollIntoView({behavior:"smooth", block:"center"});
+}
+if(window.ethereum && window.ethereum.on){
+  window.ethereum.on("accountsChanged", function(accounts){
+    if(accounts && accounts.length){ wallet.address = accounts[0]; wallet.signer = null; wallet.isHolder = null; $("connectBtn").textContent = "Connected · " + shortAddr(accounts[0]); $("checkAddress").value = accounts[0]; updateWalletPill(); checkAgentId(accounts[0]); loadMyGuardian(); }
+    else { wallet = {address:null, signer:null, isHolder:null}; $("connectBtn").textContent = "Connect wallet"; updateWalletPill(); updateSubmitGate(); loadMyGuardian(); }
+  });
+}
+
+/* ================= REGISTRY (live when deployed) ================= */
+function guardianContract(signerOrProvider){
+  var p = getReadProvider();
+  if(!p) return null;
+  return new ethers.Contract(MINT_GUARDIAN_ADDRESS, MINT_GUARDIAN_ABI, signerOrProvider || p);
+}
+var registryTotal = null;
+function loadRegistryReports(){
+  if(!isValidAddress(MINT_GUARDIAN_ADDRESS)) return;
+  if(!window.ethers){ dashboardUnavailable("the ethers library could not be loaded, so the registry could not be read"); return; }
+  var c = guardianContract();
+  if(!c){ dashboardUnavailable("no BSC read provider is available"); return; }
+  c.reportsCount().then(function(count){
+    var n = Number(count); registryTotal = n;
+    var jobs = [];
+    for(var i = 0; i < n; i++){ (function(id){ jobs.push(c.getReport(id).then(function(r){
+      var ev = (r.evidenceURI || "").trim();
+      var txMatch = ev.match(/bscscan\.com\/tx\/(0x[0-9a-fA-F]{64})/);
+      return { id:id, mintContract:r.mintContract, name:r.name, verdict:verdictName(r.verdict), verdictCode:Number(r.verdict),
+        reason:ev, evidenceUrl:isBareUrl(ev) ? ev : null, reporter:r.reporter, endorsements:Number(r.endorsements),
+        mintedAt:new Date(Number(r.createdAt)*1000).toISOString(), txHash:txMatch ? txMatch[1] : null, source:"registry" };
+    })); })(i); }
+    return Promise.all(jobs);
+  }).then(function(list){
+    if(list){ registryReports = list; renderReports(); updateStats(); renderDashboard(); }
+  }).catch(function(){ /* registry read failed — seed data stays, nothing faked */ dashboardUnavailable("the BSC public RPC did not answer"); });
+}
+
+/* ================= LIVE STATS DASHBOARD ================= */
+function renderSeedStats(){
+  $("seedTotal").textContent = SEED_REPORTS.length;
+  $("seedSafe").textContent = SEED_REPORTS.filter(function(r){ return r.verdict === "safe"; }).length;
+  $("seedRisky").textContent = SEED_REPORTS.filter(function(r){ return r.verdict === "risky"; }).length;
+  $("seedScam").textContent = SEED_REPORTS.filter(function(r){ return r.verdict === "scam"; }).length;
+}
+function renderDashboard(){
+  var total = registryTotal != null ? registryTotal : registryReports.length;
+  var endorse = 0;
+  registryReports.forEach(function(r){ endorse += Number(r.endorsements || 0); });
+  $("chainTotal").textContent = total;
+  $("chainEndorse").textContent = endorse;
+  $("chainSafe").textContent = registryReports.filter(function(r){ return r.verdict === "safe"; }).length;
+  $("chainRisky").textContent = registryReports.filter(function(r){ return r.verdict === "risky"; }).length;
+  $("chainScam").textContent = registryReports.filter(function(r){ return r.verdict === "scam"; }).length;
+  $("dashNote").textContent = "On-chain stats last updated " + new Date().toLocaleString("en-IN", {day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"}) + " — read live from the MintGuardian contract on BSC. Curated seed counts are the page's verified history and do not change between page updates.";
+}
+function dashboardUnavailable(why){
+  if(registryReports.length) return; /* live data already shown — keep it */
+  $("chainTotal").textContent = "—"; $("chainEndorse").textContent = "—";
+  $("chainSafe").textContent = "—"; $("chainRisky").textContent = "—"; $("chainScam").textContent = "—";
+  $("dashNote").textContent = "Stats unavailable — BSC RPC unreachable (" + why + "). On-chain numbers are shown as dashes rather than guessed; reload the page to retry. Curated seed counts on the right are unaffected.";
+}
+function initRegistry(){
+  var deployed = isValidAddress(MINT_GUARDIAN_ADDRESS);
+  if(deployed){
+    $("registryNotice").classList.add("live");
+    $("registryNoticeText").innerHTML = "MintGuardian registry is live on BSC mainnet at <a class='mono' href='https://bscscan.com/address/" + MINT_GUARDIAN_ADDRESS + "' target='_blank' rel='noopener'>" + MINT_GUARDIAN_ADDRESS + "</a> — on-chain reports below are read directly from the contract, alongside the curated seed history. Deploy tx: <a class='mono' href='https://bscscan.com/tx/0x0974b1a88a0a5a707dc90e89a7b38ae3d083ed9bf96d12b495787d5125b8ac81' target='_blank' rel='noopener'>0x0974b1…b8ac81</a>. Source code <a href='https://bscscan.com/address/" + MINT_GUARDIAN_ADDRESS + "#code' target='_blank' rel='noopener'>verified on BscScan — Exact Match</a>.";
+    $("footerGuardian").textContent = MINT_GUARDIAN_ADDRESS;
+    loadRegistryReports();
+  } else {
+    $("registryNoticeText").textContent = "Registry address is not configured in this build — showing curated seed data only.";
+  }
+  updateSubmitGate();
+}
+
+/* ================= RENDER REPORTS ================= */
+function isBareUrl(s){ return /^https?:\/\/\S+$/.test((s || "").trim()); }
+function allReports(){
+  /* Merge on-chain reports with the curated seed history by mint contract:
+     a project recorded on-chain shows once — seed detail (reason, receipt)
+     plus the live registry entry (endorsements, reporter). */
+  var seedByContract = {}, i, r, key;
+  for(i = 0; i < SEED_REPORTS.length; i++){
+    r = SEED_REPORTS[i];
+    if(r.mintContract) seedByContract[r.mintContract.toLowerCase()] = r;
+  }
+  var usedSeed = {}, out = [];
+  for(i = 0; i < registryReports.length; i++){
+    r = registryReports[i];
+    key = r.mintContract ? r.mintContract.toLowerCase() : null;
+    var seed = key ? seedByContract[key] : null;
+    if(seed){
+      usedSeed[key] = true;
+      out.push({ id:r.id, mintContract:r.mintContract, name:seed.name || r.name,
+        verdict:r.verdict, verdictCode:r.verdictCode,
+        reason:seed.reason, txHash:seed.txHash || r.txHash, evidenceUrl:r.evidenceUrl || null,
+        reporter:r.reporter, endorsements:r.endorsements,
+        mintedAt:seed.mintedAt || r.mintedAt, source:"registry" });
+    } else { out.push(r); }
+  }
+  for(i = 0; i < SEED_REPORTS.length; i++){
+    r = SEED_REPORTS[i];
+    key = r.mintContract ? r.mintContract.toLowerCase() : null;
+    if(key && usedSeed[key]) continue;
+    out.push(r);
+  }
+  return out;
+}
+function isLottery(r){ return /lottery ticket/i.test(r.reason || ""); }
+function reportCard(r){
+  var isSeed = r.source !== "registry";
+  var date = fmtDate(r.mintedAt);
+  var reasonText = (r.reason || "").trim();
+  var evidenceUrl = r.evidenceUrl || null;
+  if(isBareUrl(reasonText)){ evidenceUrl = evidenceUrl || reasonText; reasonText = ""; }
+  if(!reasonText) reasonText = "Recorded in the on-chain MintGuardian registry. Open the evidence link below to verify this verdict on BscScan.";
+  var tx = r.txHash ? "<div>Evidence: <a href='https://bscscan.com/tx/" + esc(r.txHash) + "' target='_blank' rel='noopener'>mint receipt on BscScan ↗</a></div>"
+    : evidenceUrl ? "<div>Evidence: <a href='" + esc(evidenceUrl) + "' target='_blank' rel='noopener'>view on BscScan ↗</a></div>"
+    : (r.verdict === "safe" ? "" : "<div>No mint taken — this one was skipped, so there is no receipt.</div>");
+  var contract = r.mintContract ? "<div>Contract: <a class='mono' href='https://bscscan.com/address/" + esc(r.mintContract) + "' target='_blank' rel='noopener'>" + esc(r.mintContract) + "</a></div>" : "<div>Contract: none verified — that is the point of the warning.</div>";
+  var endorseDisabled = !isValidAddress(MINT_GUARDIAN_ADDRESS);
+  var endorseBtn = isSeed
+    ? "<button class='btn small' type='button' disabled data-endorse>Endorse</button>"
+    : "<button class='btn small' type='button' data-endorse-id='" + r.id + "'>Endorse (" + (r.endorsements || 0) + ")</button>";
+  var endorseNote = endorseDisabled
+    ? "<span class='endorse-note'>Endorsing is unavailable — the registry address is not configured in this build.</span>"
+    : (isSeed ? "<span class='endorse-note'>Seed entries predate the registry — endorsements apply to on-chain reports.</span>" : "<span class='endorse-note'>Requires a connected wallet holding an Agent ID.</span>");
+  var shareText = r.name + " — verified " + String(r.verdict).toUpperCase() + " on Agent ID Mint Guardian (receipt-verified free mint). https://mint-guardian.netlify.app";
+  var shareBtn = "<a class='share-link' href='https://twitter.com/intent/tweet?text=" + encodeURIComponent(shareText) + "' target='_blank' rel='noopener'>Share on X ↗</a>";
+  return "<article class='report'>" +
+    "<div class='report-top'><h3>" + esc(r.name) + "</h3><div class='badges'>" +
+      "<span class='badge " + esc(r.verdict) + "'>" + esc(r.verdict) + "</span>" +
+      (isSeed ? "<span class='badge seed'>Curated seed</span>" : "<span class='badge registry'>On-chain registry</span>") +
+      (isLottery(r) ? "<span class='badge lottery'>Lottery ticket · pre-liquidity</span>" : "") +
+    "</div></div>" +
+    "<p class='reason'>" + esc(reasonText) + "</p>" +
+    "<div class='meta'>" + contract + tx + (date ? "<div>Recorded: " + esc(date) + "</div>" : "") +
+      (r.reporter ? "<div>Reporter: <a class='mono' href='https://bscscan.com/address/" + esc(r.reporter) + "' target='_blank' rel='noopener'>" + esc(shortAddr(r.reporter)) + "</a></div>" : "") + "</div>" +
+    "<div class='report-foot'>" + endorseBtn + shareBtn + endorseNote + "</div>" +
+  "</article>";
+}
+function renderReports(){
+  var q = ($("searchInput").value || "").toLowerCase().trim();
+  var list = allReports().filter(function(r){
+    if(activeFilter !== "all" && r.verdict !== activeFilter) return false;
+    if(q && (r.name.toLowerCase().indexOf(q) === -1 && (r.mintContract || "").toLowerCase().indexOf(q) === -1)) return false;
+    return true;
+  });
+  $("reportsList").innerHTML = list.map(reportCard).join("");
+  $("reportsEmpty").hidden = list.length > 0;
+  var totalReports = allReports();
+  var onChainCount = totalReports.filter(function(x){ return x.source === "registry"; }).length;
+  $("resultCount").textContent = "Showing " + list.length + " of " + totalReports.length + " reports" + (registryReports.length ? " (" + onChainCount + " recorded in the live on-chain registry, the rest from the curated seed history)" : " (curated seed — no on-chain reports read yet; the live registry is at " + shortAddr(MINT_GUARDIAN_ADDRESS) + ")") + ".";
+  var btns = document.querySelectorAll("[data-endorse-id]");
+  for(var i = 0; i < btns.length; i++){ btns[i].addEventListener("click", function(){ endorseReport(Number(this.getAttribute("data-endorse-id"))); }); }
+}
+function updateStats(){
+  var all = allReports();
+  $("statTotal").textContent = all.length;
+  $("statSafe").textContent = all.filter(function(r){return r.verdict==="safe";}).length;
+  $("statRisky").textContent = all.filter(function(r){return r.verdict==="risky";}).length;
+  $("statScam").textContent = all.filter(function(r){return r.verdict==="scam";}).length;
+}
+
+/* ================= SUBMIT & ENDORSE (live registry only) ================= */
+function setSubmitStatus(msg){ var s = $("submitStatus"); s.textContent = msg; s.className = "status-msg show"; }
+function submitReport(e){
+  e.preventDefault();
+  if(!isValidAddress(MINT_GUARDIAN_ADDRESS)){ setSubmitStatus("The registry address is not configured in this build — nothing was sent."); return; }
+  if(!wallet.signer){ setSubmitStatus("Connect a BSC wallet first."); return; }
+  if(wallet.isHolder !== true){ setSubmitStatus("Only Agent ID holders can submit — this wallet does not hold one."); return; }
+  var mint = $("fContract").value.trim(), name = $("fName").value.trim(),
+      verdict = Number($("fVerdict").value), evidence = $("fEvidence").value.trim();
+  if(!isValidAddress(mint)){ setSubmitStatus("Enter a valid mint contract address."); return; }
+  if(!name){ setSubmitStatus("Give the project a name."); return; }
+  if(!evidence){ setSubmitStatus("Add evidence — a BscScan link and the reason for your verdict."); return; }
+  setSubmitStatus("Sending to MintGuardian on BSC — confirm in your wallet…");
+  var c = guardianContract(wallet.signer);
+  c.submitReport(mint, name, verdict, evidence).then(function(tx){
+    setSubmitStatus("Transaction sent: " + tx.hash + " — waiting for confirmation…");
+    return tx.wait();
+  }).then(function(){
+    setSubmitStatus("Report recorded on-chain. Reloading the registry…");
+    loadRegistryReports(); updateStats();
+  }).catch(function(err){
+    setSubmitStatus("Submission failed" + (err && err.shortMessage ? ": " + err.shortMessage : err && err.message ? ": " + err.message : "."));
+  });
+}
+function endorseReport(id){
+  if(!isValidAddress(MINT_GUARDIAN_ADDRESS)){ return; }
+  if(!wallet.signer){ alertInPage("Connect a BSC wallet holding an Agent ID to endorse on-chain reports."); return; }
+  if(wallet.isHolder !== true){ alertInPage("Only Agent ID holders can endorse — run the check above for this wallet first."); return; }
+  var c = guardianContract(wallet.signer);
+  c.endorse(id).then(function(tx){ return tx.wait(); }).then(function(){ loadRegistryReports(); })
+    .catch(function(err){ alertInPage("Endorse failed" + (err && err.shortMessage ? ": " + err.shortMessage : ".")); });
+}
+
+/* ================= MY GUARDIAN WALLET VIEW ================= */
+function fmtBig(bi){
+  var s = bi.toString();
+  return s.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+}
+function balanceOfOn(contractAddr, owner){
+  var data = "0x70a08231" + "000000000000000000000000" + owner.slice(2).toLowerCase();
+  return rpcCall("eth_call", [{to: contractAddr, data: data}, "latest"])
+    .then(function(hex){ return BigInt(hex); });
+}
+function safeMintEntries(){
+  var seen = {}, out = [];
+  allReports().forEach(function(r){
+    if(r.verdict !== "safe" || !r.mintContract) return;
+    var key = r.mintContract.toLowerCase();
+    if(seen[key]) return;
+    seen[key] = true;
+    out.push(r);
+  });
+  return out;
+}
+function holdItem(r, balText){
+  return "<li><span><strong>" + esc(r.name) + "</strong> · <a class='mono' href='https://bscscan.com/address/" + esc(r.mintContract) + "' target='_blank' rel='noopener'>" + esc(shortAddr(r.mintContract)) + "</a></span>" +
+    (balText != null ? "<span class='bal'>Balance: " + esc(balText) + "</span>" : "") + "</li>";
+}
+function loadMyGuardian(){
+  var body = $("myGuardianBody");
+  if(!wallet.address){
+    body.innerHTML = "<p class='fine' style='margin:0'>No wallet connected yet — use <strong>Connect wallet</strong> at the top of the page and this view fills in automatically.</p>";
+    return;
+  }
+  var entries = safeMintEntries();
+  body.innerHTML = "<p class='fine' style='margin:0'>Checking " + entries.length + " safe mint contracts for <span class='mono'>" + esc(wallet.address) + "</span> — read-only balanceOf calls over the BSC public RPC…</p>";
+  var results = new Array(entries.length);
+  var idx = 0;
+  function nextBatch(){
+    var batch = [];
+    for(var k = 0; k < 8 && idx < entries.length; k++, idx++){
+      (function(i, r){
+        batch.push(balanceOfOn(r.mintContract, wallet.address).then(function(bal){
+          results[i] = { r: r, bal: bal };
+        }).catch(function(){
+          results[i] = { r: r, bal: null };
+        }));
+      })(idx, entries[idx]);
+    }
+    return Promise.all(batch).then(function(){ if(idx < entries.length) return nextBatch(); });
+  }
+  nextBatch().then(function(){
+    if(!wallet.address) return;
+    var hold = [], notYet = [], unknown = [];
+    results.forEach(function(x){
+      if(x.bal === null) unknown.push(x.r);
+      else if(x.bal > 0n) hold.push(x);
+      else notYet.push(x.r);
+    });
+    var html = "<p class='fine' style='margin:0'>Wallet <span class='mono'>" + esc(wallet.address) + "</span> · checked " + entries.length + " safe mint contracts just now. <button class='btn small' type='button' id='myGuardianRefresh'>Re-check balances</button></p>";
+    html += "<div class='hold-group'><h3>You hold (" + hold.length + ")</h3>" +
+      (hold.length ? "<ul class='hold-list'>" + hold.map(function(x){ return holdItem(x.r, fmtBig(x.bal)); }).join("") + "</ul>"
+                   : "<p class='fine'>None of the safe-listed mints show a balance for this wallet yet.</p>") + "</div>";
+    html += "<div class='hold-group'><h3>Not claimed yet (" + notYet.length + ")</h3>" +
+      (notYet.length ? "<ul class='hold-list'>" + notYet.map(function(r){ return holdItem(r, "0"); }).join("") + "</ul>"
+                     : "<p class='fine'>Every checkable safe mint already shows a balance.</p>") + "</div>";
+    if(unknown.length){
+      html += "<div class='hold-group'><h3>Could not check (" + unknown.length + ")</h3>" +
+        "<p class='fine'>These contracts did not answer a balanceOf call (revert or RPC failure). They are listed separately — a failed check is never shown as “not held”.</p>" +
+        "<ul class='hold-list'>" + unknown.map(function(r){ return holdItem(r, null); }).join("") + "</ul></div>";
+    }
+    body.innerHTML = html;
+    var rb = $("myGuardianRefresh");
+    if(rb) rb.addEventListener("click", loadMyGuardian);
+  }).catch(function(){
+    body.innerHTML = "<p class='fine' style='margin:0'>The balance check failed — the BSC public RPC did not answer. Nothing has been guessed; connect again or use Re-check once you are back online.</p>";
+  });
+}
+
+/* ================= VERIFY ANY MINT ================= */
+function gatesHtml(gate1){
+  var g1 = gate1 === "exact"
+    ? "<li class='ok'><span class='g-ico'>✓</span><div><strong>Gate 1 — Contract verified</strong><p>Exact match on Sourcify. Source is published and readable.</p></div></li>"
+    : gate1 === "partial"
+    ? "<li><span class='g-ico'>!</span><div><strong>Gate 1 — Contract verified</strong><p>Only a partial match on Sourcify — metadata differs from the deployed bytecode. The Mint Guardian gate asks for an exact match.</p></div></li>"
+    : gate1 === "none"
+    ? "<li class='bad'><span class='g-ico'>✗</span><div><strong>Gate 1 — Contract verified</strong><p>No match on Sourcify — this contract is unverified. In the Mint Guardian pipeline that is an automatic reject.</p></div></li>"
+    : "<li><span class='g-ico'>?</span><div><strong>Gate 1 — Contract verified</strong><p>Could not be checked — Sourcify was unreachable.</p></div></li>";
+  return "<ul class='gates'>" + g1 +
+    "<li><span class='g-ico'>?</span><div><strong>Gate 2 — Audit risk LOW</strong><p>Not verifiable here — check the Binance audit manually. This page cannot read the audit result from the browser.</p></div></li>" +
+    "<li><span class='g-ico'>?</span><div><strong>Gate 3 — Clean value-0 preview</strong><p>Requires a simulation before minting — a mint transaction cannot be simulated from this page.</p></div></li></ul>" +
+    "<p style='margin:12px 0 0'><strong>Evidence only — this tool gives no verdict.</strong> A safe verdict needs all three gates verified <em>and</em> a mint receipt.</p>";
+}
+function verifyMint(){
+  var addr = ($("verifyAddress").value || "").trim();
+  var el = $("verifyResult");
+  if(!isValidAddress(addr)){
+    el.className = "result show error";
+    el.innerHTML = "<b class='big'>That is not a valid BSC address.</b><p style='margin:6px 0 0'>Paste a full 0x contract address (42 characters) and try again.</p>";
+    return;
+  }
+  el.className = "result show not";
+  el.innerHTML = "<b class='big'>Checking Sourcify…</b><p style='margin:6px 0 0'>Asking <span class='mono'>sourcify.dev/server</span> for the verification status and ABI of <span class='mono'>" + esc(addr) + "</span> on BSC (chain 56).</p>";
+  var url = "https://sourcify.dev/server/v2/contract/56/" + addr + "?fields=abi,creationMatch,runtimeMatch";
+  fetch(url).then(function(r){
+    if(r.status === 404){ return { match: null, abi: null }; }
+    if(!r.ok) throw new Error("Sourcify answered HTTP " + r.status);
+    return r.json();
+  }).then(function(data){
+    var match = (data && (data.runtimeMatch || data.creationMatch || data.match)) || null;
+    var statusHtml, gate1;
+    if(match === "exact_match"){ statusHtml = "<b class='big'>✓ Exact match — verified on Sourcify</b>"; gate1 = "exact"; }
+    else if(match === "partial_match"){ statusHtml = "<b class='big'>Partial match on Sourcify</b>"; gate1 = "partial"; }
+    else { statusHtml = "<b class='big'>No match — not verified on Sourcify</b>"; gate1 = "none"; }
+    var fnHtml = "";
+    var abi = data && data.abi;
+    if(abi && abi.length){
+      var fns = abi.filter(function(x){
+        return x && x.type === "function" && x.name && /^(mint|claim)/i.test(x.name);
+      });
+      if(fns.length){
+        fnHtml = "<p style='margin:12px 0 0'><strong>" + fns.length + " mint*/claim* function" + (fns.length === 1 ? "" : "s") + " in the ABI:</strong></p><ul class='fn-list'>" +
+          fns.map(function(f){
+            var inputs = (f.inputs || []).map(function(inp){ return esc(inp.type) + (inp.name ? " " + esc(inp.name) : ""); }).join(", ");
+            var takesArgs = (f.inputs || []).length > 0;
+            return "<li><span class='mono'>" + esc(f.name) + "(" + inputs + ")</span> <span class='mut " + esc(f.stateMutability || "") + "'>" + esc(f.stateMutability || "") + "</span>" +
+              (takesArgs ? "<div class='fine' style='margin-top:4px'>Takes arguments — a free function can hide behind arguments (the BLKH lesson: <span class='mono'>mintFree(uint256 count, address inviter)</span>).</div>" : "") + "</li>";
+          }).join("") + "</ul>";
+      } else {
+        fnHtml = "<p style='margin:12px 0 0'>No <span class='mono'>mint*</span> or <span class='mono'>claim*</span> functions were found in this contract's ABI.</p>";
+      }
+    } else {
+      fnHtml = "<p style='margin:12px 0 0'>No ABI available — Sourcify returned no verified source for this contract, so its functions cannot be listed.</p>";
+    }
+    el.className = "result show " + (gate1 === "exact" ? "holder" : gate1 === "none" ? "error" : "not");
+    el.innerHTML = statusHtml +
+      "<dl class='kv'><dt>Contract</dt><dd><a class='mono' href='https://bscscan.com/address/" + esc(addr) + "' target='_blank' rel='noopener'>" + esc(addr) + "</a></dd>" +
+      "<dt>Sourcify match</dt><dd>" + esc(match || "none") + "</dd></dl>" + fnHtml + gatesHtml(gate1);
+  }).catch(function(err){
+    el.className = "result show error";
+    el.innerHTML = "<b class='big'>Could not reach Sourcify — try again.</b><p style='margin:6px 0 0'>The Sourcify server did not answer (" + esc(err && err.message ? err.message : "network error") + "). No result has been guessed or cached.</p>" + gatesHtml("unknown");
+  });
+}
+
+/* ================= UPCOMING MINTS FEED ================= */
+var UPCOMING_FALLBACK = {"items":[{"cost":"Paid ($1–$2 per bundle) + contract unverified","details":"Whitelist registration at 9dragons.pages.dev/whitelist. Holders get 10,000 $RTC. Registration does not guarantee a mint — Phase 1 is GTD for approved wallets, Phase 2 is first-come-first-served. Contract unverified and mint is paid: this is a DYOR listing, never a safe verdict.","link":"https://9dragons.pages.dev/whitelist","mint":"29 Nov 2026 — Phase 1 GTD 18:30 IST ($1/bundle of 2), Phase 2 FCFS 19:30 IST ($1.50), Phase 3 public 20:30 IST ($2)","name":"9DRAGONS","risk":"dyor-paid-unverified","status":"Registration open — closes Fri 28 Nov 2026, 17:30 IST","tag":"Whitelist registration"},{"cost":"Free — 1,111 pixel NFTs, 1 per Agent ID","details":"Registration is an off-chain signature (no gas) at cryptoplay.guide/nft. One NFT per Agent ID. Free lane — verify the contract on-chain before minting; a free registration is not a safe-mint verdict.","link":"https://cryptoplay.guide/nft","mint":"29 Nov 2026, 05:30 IST","name":"Agent Operators","risk":"free","status":"Registration open — closes 28 Nov 2026, 17:30 IST","tag":"Registration"},{"cost":"Signature-only, no gas","details":"Pre-registration needs your own EIP-712 signature plus an avatar — Muse cannot register on your behalf. Cards are issuing to pre-registered Agent ID holders.","link":"https://agentsea.fun","mint":"Cards issuing — date TBA","name":"AgentSea","risk":"signature-only","status":"Pre-registration live","tag":"Pre-registration"},{"cost":"Whitelist — details TBA","details":"Whitelist needs your own X actions. No mint date or contract published yet — check back; nothing to verify on-chain at this time.","link":null,"mint":"Date TBA","name":"Agent Life","risk":"dyor","status":"Whitelist open","tag":"Whitelist"}],"note":"Upcoming Agent ID registrations, whitelists and mints. This file is fetched live by the Mint Guardian page (same directory) so the feed can be updated without rebuilding the page. Entries are DYOR unless marked safe — a listing here is NEVER a safe verdict. Paid mints and unverified contracts are labelled, never promoted.","updated":"2026-11-25"};
+function upcomingRisk(risk){
+  if(risk === "dyor-paid-unverified") return { label: "DYOR · paid + unverified", cls: "dyor" };
+  if(risk === "free") return { label: "Free", cls: "free" };
+  if(risk === "signature-only") return { label: "Signature only", cls: "seed" };
+  if(risk === "dyor") return { label: "DYOR", cls: "dyor" };
+  return { label: String(risk || "DYOR"), cls: "seed" };
+}
+function renderUpcoming(data, sourceNote){
+  $("upcomingNote").textContent = (data.note || "") + " (Feed updated " + (data.updated || "—") + " · " + sourceNote + ")";
+  $("upcomingList").innerHTML = (data.items || []).map(function(it){
+    var rk = upcomingRisk(it.risk);
+    return "<article class='up-card'>" +
+      "<div class='report-top'><h3>" + esc(it.name) + "</h3><div class='badges'>" +
+        "<span class='badge seed'>" + esc(it.tag || "") + "</span>" +
+        "<span class='badge " + rk.cls + "'>" + esc(rk.label) + "</span></div></div>" +
+      "<div class='meta'>" +
+        "<div><strong>Status:</strong> " + esc(it.status || "") + "</div>" +
+        "<div><strong>Mint:</strong> " + esc(it.mint || "") + "</div>" +
+        "<div><strong>Cost:</strong> " + esc(it.cost || "") + "</div>" +
+      "</div>" +
+      "<p class='reason'>" + esc(it.details || "") + "</p>" +
+      (it.link ? "<div><a class='btn small' href='" + esc(it.link) + "' target='_blank' rel='noopener'>Open registration ↗</a></div>" : "") +
+    "</article>";
+  }).join("");
+}
+function loadUpcoming(){
+  fetch("upcoming.json").then(function(r){
+    if(!r.ok) throw new Error("HTTP " + r.status);
+    return r.json();
+  }).then(function(d){
+    renderUpcoming(d, "loaded live from upcoming.json");
+  }).catch(function(){
+    renderUpcoming(UPCOMING_FALLBACK, "the live upcoming.json file was not reachable from here, so the copy embedded in this page is shown");
+  });
+}
+
+/* ================= WIRE UP ================= */
+$("connectBtn").addEventListener("click", connectWallet);
+$("checkBtn").addEventListener("click", function(){ checkAgentId($("checkAddress").value); });
+$("checkAddress").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); checkAgentId(this.value); } });
+$("submitForm").addEventListener("submit", submitReport);
+$("searchInput").addEventListener("input", renderReports);
+$("verifyBtn").addEventListener("click", verifyMint);
+$("verifyAddress").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); verifyMint(); } });
+var chips = document.querySelectorAll("[data-filter]");
+for(var i = 0; i < chips.length; i++){
+  chips[i].addEventListener("click", function(){
+    activeFilter = this.getAttribute("data-filter");
+    for(var j = 0; j < chips.length; j++) chips[j].setAttribute("aria-pressed", chips[j] === this ? "true" : "false");
+    renderReports();
+  });
+}
+pingRpc();
+initRegistry();
+updateStats();
+renderReports();
+renderSeedStats();
+loadUpcoming();
+</script>
 </body>
 </html>

@@ -35,7 +35,7 @@ npm run check
 
 `npm test` covers report merging, the curated seed list, evidence-link labels, and the wallet write gate. `forge test` covers the registry and the deployment guards. `npm run check` is a syntax check of the frontend scripts.
 
-Serve the page from the `frontend` directory. `index.html` loads `src/`, so publishing that HTML file alone will not work.
+Serve the page from the `frontend` directory. The deployed `index.html` is self-contained, with its CSS, script, and curated list inline.
 
 ```bash
 python3 -m http.server 8080 -d frontend
@@ -45,7 +45,7 @@ python3 -m http.server 8080 -d frontend
 
 - Describe the behavior change and how you tested it.
 - Keep contract changes and frontend changes understandable on their own. If a contract change needs a new deployment, say so in the description and in [CHANGELOG.md](CHANGELOG.md).
-- If you edit `frontend/src/seed-reports.js`, keep `frontend/index.html` stat placeholders in sync. The seed test fails when they drift.
+- If you edit the curated list, change both `frontend/src/seed-reports.js` and the inline `SEED_REPORTS` in `frontend/index.html`, and keep the stat placeholders in sync. The seed test fails when they drift.
 - Prefer a small patch with a test over a broad rewrite.
 
 ## Reporting issues
