@@ -135,6 +135,7 @@ script/                        Deploy scripts and the mainnet/registry guards.
 test/                          Foundry tests, plus a snapshot of mainnet runtime code.
 frontend/index.html            The page, as deployed: self-contained, with the curated list inline.
 frontend/favicon.ico           The site icon.
+frontend/upcoming.json         The Upcoming mints feed the page fetches.
 frontend/src/seed-reports.js   The 54 curated reports, matching the inline list.
 frontend/src/registry.js       Merge, filter, write-gate, and evidence-link rules (tested, not loaded by the page).
 frontend/src/app.js            DOM and wallet wiring (not loaded by the page).

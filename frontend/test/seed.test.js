@@ -109,3 +109,12 @@ test("published addresses agree across the page, the app, and the deploy guard",
   assert.match(readme, /CHANGELOG\.md/);
   assert.match(readme, /CODE_OF_CONDUCT\.md/);
 });
+
+test("the upcoming feed fetched by the page is published next to it", () => {
+  const feed = JSON.parse(fs.readFileSync(path.join(__dirname, "../upcoming.json"), "utf8"));
+  assert.equal(Array.isArray(feed.items), true);
+  assert.ok(feed.items.length > 0);
+  for (const item of feed.items) {
+    assert.equal(typeof item.name, "string");
+  }
+});
