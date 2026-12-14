@@ -8,7 +8,7 @@ The BSC mainnet registry is not upgradeable. A version tag in this repository do
 
 ### Changed
 
-- `frontend/index.html` is now the page served at https://mint-guardian.netlify.app: a single self-contained file with the stats dashboard, My Guardian, Verify any mint, the fake-free-mint guide, and Upcoming mints. `frontend/favicon.ico` is the icon that site serves.
+- `frontend/index.html` is now the page served at https://mint-guardian.netlify.app: a single self-contained file with the stats dashboard, My Guardian, Verify any mint, the fake-free-mint guide, and Upcoming mints. `frontend/favicon.ico` is the icon that site serves, and `frontend/upcoming.json` is the feed the Upcoming mints section loads.
 - The curated list has 54 reports (42 safe with a mint receipt, 11 risky, 1 scam), copied from the live page. Five existing reports (FIND, SNIP, REMNANT, SPEC, ContextGraph) carry the newer receipt and wording shown there.
 - The seed test checks that the inline list in `index.html` matches `frontend/src/seed-reports.js`.
 
