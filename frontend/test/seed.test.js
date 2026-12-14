@@ -6,11 +6,11 @@ const lib = require("../src/registry.js");
 const SEED = require("../src/seed-reports.js");
 
 test("curated seed has a stable, internally consistent shape", () => {
-  assert.equal(SEED.length, 40);
+  assert.equal(SEED.length, 54);
   const counts = lib.countByVerdict(SEED);
   assert.deepEqual(
     { total: counts.total, safe: counts.safe, risky: counts.risky, scam: counts.scam },
-    { total: 40, safe: 30, risky: 9, scam: 1 }
+    { total: 54, safe: 42, risky: 11, scam: 1 }
   );
 
   const names = new Set();
@@ -39,26 +39,53 @@ test("curated seed has a stable, internally consistent shape", () => {
     assert.equal(typeof report.reason, "string");
     assert.ok(report.reason.length > 20, report.name);
   }
-  assert.equal(contracts.size, 39);
+  assert.equal(contracts.size, 53);
   assert.equal(overrides, 1);
 });
+
+// The deployed page is a single HTML file that carries its own inline copy of the
+// curated list. `src/` is not loaded by it, but stays in the tree and is tested.
+function inlineSeed(html) {
+  const marker = "var SEED_REPORTS = ";
+  const start = html.indexOf(marker);
+  assert.notEqual(start, -1, "inline SEED_REPORTS");
+  const from = start + marker.length;
+  let depth = 0;
+  for (let i = from; i < html.length; i++) {
+    if (html[i] === "[") depth += 1;
+    else if (html[i] === "]") {
+      depth -= 1;
+      if (depth === 0) return JSON.parse(html.slice(from, i + 1));
+    }
+  }
+  throw new Error("unterminated SEED_REPORTS");
+}
 
 test("the page placeholders match the curated counts", () => {
   const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
   const counts = lib.countByVerdict(SEED);
-  assert.match(html, new RegExp('id="statTotal">' + counts.total + "<"));
-  assert.match(html, new RegExp('id="statSafe">' + counts.safe + "<"));
-  assert.match(html, new RegExp('id="statRisky">' + counts.risky + "<"));
-  assert.match(html, new RegExp('id="statScam">' + counts.scam + "<"));
+  for (const prefix of ["stat", "seed"]) {
+    assert.match(html, new RegExp('id="' + prefix + 'Total">' + counts.total + "<"));
+    assert.match(html, new RegExp('id="' + prefix + 'Safe">' + counts.safe + "<"));
+    assert.match(html, new RegExp('id="' + prefix + 'Risky">' + counts.risky + "<"));
+    assert.match(html, new RegExp('id="' + prefix + 'Scam">' + counts.scam + "<"));
+  }
   assert.match(html, /1 flagged override/);
-  assert.match(html, /src="src\/seed-reports.js"/);
-  assert.match(html, /src="src\/registry.js"/);
-  assert.match(html, /src="src\/app.js"/);
-  assert.equal(html.includes("var SEED_REPORTS"), false);
-  assert.equal(html.includes("40 receipt-verified"), false);
-  assert.match(html, /id="registryReadError"/);
   assert.match(html, /0xEF4318fB3fDc9de236E8Fdc9C1Bdd2AA67e272F2/);
   assert.match(html, /0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F/);
+});
+
+test("the inline curated list on the page matches frontend/src/seed-reports.js", () => {
+  const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
+  assert.deepEqual(inlineSeed(html), SEED);
+});
+
+test("the page keeps the sections of the live site", () => {
+  const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
+  for (const id of ["dash-h", "checker-h", "reports-h", "myguardian-h", "verify-h", "submit-h", "how-h", "guide-h", "upcoming-h"]) {
+    assert.match(html, new RegExp('id="' + id + '"'), id);
+  }
+  assert.equal(fs.existsSync(path.join(__dirname, "../favicon.ico")), true);
 });
 
 test("published addresses agree across the page, the app, and the deploy guard", () => {
